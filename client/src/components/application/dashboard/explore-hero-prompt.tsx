@@ -1,15 +1,17 @@
-import chatgpt from '@/assets/agent-marks/chatgpt.svg'
-import claude from '@/assets/agent-marks/claude.svg'
-import gemini from '@/assets/agent-marks/gemini.svg'
+import chatgpt from '@/assets/agent-marks/chatgpt-round-light.svg'
+import claude from '@/assets/agent-marks/claude-round-dark.svg'
+import grokBot from '@/assets/agent-marks/grokbot-round.png'
+import museBot from '@/assets/agent-marks/muse-round.svg'
 import { Avatar } from '@/components/arc/avatar/avatar'
 import { Button } from '@/components/arc/button/button'
 import { useCopyFeedback } from '@/components/arc/lib/use-copy-feedback'
 import { ArrowRight, Check, Copy } from '@/components/icons'
 
 const agents = [
-  { name: 'OpenAI', src: chatgpt },
+  { name: 'ChatGPT', src: chatgpt },
   { name: 'Claude', src: claude },
-  { name: 'Gemini', src: gemini },
+  { name: 'Grok Bot', src: grokBot },
+  { name: 'Muse Bot', src: museBot },
 ]
 
 const prompt = 'Help me find references for my next interface in the Reference library. Ask what I’m building, then suggest examples from Observe and patterns from Components. Explain what I can learn from each.'
@@ -21,12 +23,13 @@ export function ExploreHeroPrompt() {
 
   return <div className="explore-hero-prompt">
     <span className="explore-hero-prompt-avatars" aria-hidden="true">
-      {agents.map(agent => <Avatar
+      {agents.map((agent, index) => <Avatar
         key={agent.name}
         name={agent.name}
         src={agent.src}
         size="sm"
         className="explore-hero-prompt-avatar"
+        style={{ zIndex: agents.length - index }}
       />)}
     </span>
     <p id="explore-agent-prompt" className="explore-hero-prompt-preview">{prompt}</p>
