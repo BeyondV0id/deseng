@@ -24,6 +24,10 @@
   animation-delay: calc(-1 * var(--orbit-duration) * var(--orbit-phase));
 }
 
+:global(.dark) .mark[data-dark-logo] {
+  content: var(--dark-logo);
+}
+
 .stage[data-paused] .mark {
   animation-play-state: paused;
 }
