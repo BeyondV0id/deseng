@@ -6,7 +6,7 @@ import styles from './ads.module.css'
 
 export function SidebarAd({ onNavigate }: { onNavigate?: () => void }) {
   return <aside className={styles.sidebarAd} aria-label="Sponsor Information">
-    <Carousel label="Sponsor placements" slideSize="100cqw">
+    <Carousel label="Sponsor placements" slideSize="100cqw" interval={5000} autoplay className={styles.sponsorCarousel}>
       {sidebarSponsorSlots.map((creative, index) =>
         <div key={`sidebar-slot-${index}`}>
           {creative
