@@ -281,6 +281,13 @@
   color: var(--text-secondary);
 }
 
+.featuredPlaceholder > .openSlot {
+  flex: 1;
+  min-height: 268px;
+  border-radius: inherit;
+  background: transparent;
+}
+
 .featuredPlaceholderMedia {
   display: grid;
   aspect-ratio: 3 / 2;

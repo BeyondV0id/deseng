@@ -48,6 +48,9 @@ export const adInventory: Record<AdSlotName, AdCreative | null> = {
   navbar: houseAd,
 }
 
+/** Four bookable carousel placements. Null reserves an open sponsor slot. */
+export const sidebarSponsorSlots: Array<AdCreative | null> = [null, null, null, null]
+
 /**
  * Selling a placement.
  *

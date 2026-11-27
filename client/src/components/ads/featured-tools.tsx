@@ -1,7 +1,7 @@
-import { Plus } from '@/components/icons'
 import { Badge } from '@/components/arc/badge/badge'
 import { featuredToolSlots } from '@/lib/ads'
 import { SponsoredCard } from './sponsored-card'
+import { SponsorSlot } from './sponsor-slot'
 import styles from './ads.module.css'
 
 /**
@@ -24,15 +24,7 @@ export function FeaturedTools() {
       {featuredToolSlots.map((creative, index) => creative
         ? <SponsoredCard key={`${creative.name}-${index}`} creative={creative} size="featured" />
         : <div key={`featured-slot-${index}`} className={styles.featuredPlaceholder}>
-          <div className={styles.featuredPlaceholderMedia}>
-            <span className={styles.featuredPlus} aria-hidden="true"><Plus size={20} /></span>
-          </div>
-          <div className={styles.featuredPlaceholderFoot}>
-            <span className={styles.featuredPlaceholderBrand}>
-              <span className={styles.featuredPlaceholderTitle}>Your tool here</span>
-              <span className={styles.featuredPlaceholderNote}>Featured placement</span>
-            </span>
-          </div>
+          <SponsorSlot />
         </div>)}
     </div>
   </section>
