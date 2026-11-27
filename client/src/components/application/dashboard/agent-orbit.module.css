@@ -7,7 +7,13 @@
   overflow: clip;
   pointer-events: none;
   container-type: inline-size;
+  filter: grayscale(1);
+  opacity: .14;
   --orbit-duration: 20s;
+}
+
+:global(.dark) .stage {
+  opacity: .22;
 }
 
 .mark {
