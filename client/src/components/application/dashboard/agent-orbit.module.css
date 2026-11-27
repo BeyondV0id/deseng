@@ -1,0 +1,65 @@
+.stage {
+  position: absolute;
+  inset-block: 0 clamp(0px, calc((744px - 100vw) / 2), 84px);
+  inset-inline: 0;
+  inline-size: min(100%, 744px);
+  margin-inline: auto;
+  overflow: clip;
+  pointer-events: none;
+  container-type: inline-size;
+  --orbit-duration: 20s;
+}
+
+.mark {
+  --mark-size: clamp(52px, 16cqi, 96px);
+  --orbit-radius: calc((100cqi - var(--mark-size)) / 2);
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  inline-size: var(--mark-size);
+  aspect-ratio: 1;
+  object-fit: contain;
+  translate: -50% 50%;
+  animation: half-orbit var(--orbit-duration) linear infinite;
+  animation-delay: calc(-1 * var(--orbit-duration) * var(--orbit-phase));
+}
+
+.stage[data-paused] .mark {
+  animation-play-state: paused;
+}
+
+button.playback {
+  position: absolute;
+  inset-inline-end: var(--space-3);
+  inset-block-end: var(--space-3);
+  min-inline-size: 44px;
+  min-block-size: 44px;
+}
+
+@keyframes half-orbit {
+  from {
+    transform: rotate(-90deg) translateY(calc(-1 * var(--orbit-radius))) rotate(90deg);
+    opacity: 0;
+  }
+
+  12%, 88% {
+    opacity: 1;
+  }
+
+  to {
+    transform: rotate(90deg) translateY(calc(-1 * var(--orbit-radius))) rotate(-90deg);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage .mark {
+    --angle: calc(-90deg + 180deg * var(--orbit-phase));
+    animation: none;
+    transform: rotate(var(--angle)) translateY(calc(-1 * var(--orbit-radius))) rotate(calc(-1 * var(--angle)));
+  }
+
+  button.playback {
+    display: none;
+  }
+}
