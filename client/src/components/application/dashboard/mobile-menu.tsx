@@ -7,6 +7,7 @@ import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { motionTokens } from '@/components/arc/lib/motion-tokens'
 import { Bookmark, ChevronRight, Plus, X } from '@/components/icons'
 import { BrandMark } from '@/components/brand/brand-mark'
+import { SidebarAd } from '@/components/ads/sidebar-ad'
 import { IconMorph } from '@/components/arc/icon-morph/icon-morph'
 import { useSidebar } from '@/components/ui/sidebar'
 import { NAV_SECTIONS } from '@/components/sidebar-preset/nav-data'
@@ -171,6 +172,7 @@ export function MobileMenu({
                 {row(browseCount + moodboards.length + 2, favorites, 'Favourites', Bookmark)}
                 {row(browseCount + moodboards.length + 3, 'submit', 'Submit a resource', Plus, { onSelect: onSubmitResource })}
               </div>
+              <SidebarAd onNavigate={() => setOpen(false)} />
             </nav>
 
             <div className="app-menu-foot">
