@@ -1,30 +1,33 @@
 import { useState, type CSSProperties } from 'react'
-import amplitude from '@/assets/agent-marks/amplitude.png'
-import chatgptDark from '@/assets/agent-marks/chatgpt-dark.svg'
-import chatgpt from '@/assets/agent-marks/chatgpt.svg'
-import claude from '@/assets/agent-marks/claude.svg'
-import gemini from '@/assets/agent-marks/gemini.svg'
-import grokbotDark from '@/assets/agent-marks/grokbot-dark.png'
-import grokbot from '@/assets/agent-marks/grokbot.png'
-import hex from '@/assets/agent-marks/hex.svg'
-import hubspot from '@/assets/agent-marks/hubspot.svg'
-import snowflake from '@/assets/agent-marks/snowflake.svg'
+import anthropic from '@/assets/agent-marks/orbit/anthropic.webp'
+import claude from '@/assets/agent-marks/orbit/claude.webp'
+import copilot from '@/assets/agent-marks/orbit/copilot.webp'
+import cursor from '@/assets/agent-marks/orbit/cursor.webp'
+import deepseek from '@/assets/agent-marks/orbit/deepseek.webp'
+import gemini from '@/assets/agent-marks/orbit/gemini.webp'
+import openai from '@/assets/agent-marks/orbit/openai.webp'
+import openclaw from '@/assets/agent-marks/orbit/openclaw.webp'
 import { Button } from '@/components/arc/button/button'
 import { fluidIcons } from '@/components/icons'
 import styles from './agent-orbit.module.css'
 
-const marks: { src: string; darkSrc?: string }[] = [
-  { src: chatgpt, darkSrc: chatgptDark },
-  { src: gemini },
-  { src: claude },
-  { src: grokbot, darkSrc: grokbotDark },
-  { src: hex },
-  { src: amplitude },
-  { src: hubspot },
-  { src: snowflake },
+// Visible artwork along the longest side of each 144px source image.
+const marks = [
+  { src: openai, visibleSize: 120 },
+  { src: claude, visibleSize: 120 },
+  { src: cursor, visibleSize: 130 },
+  { src: copilot, visibleSize: 130 },
+  { src: anthropic, visibleSize: 128 },
+  { src: gemini, visibleSize: 144 },
+  { src: openclaw, visibleSize: 121 },
+  { src: deepseek, visibleSize: 138 },
 ]
 
-type OrbitStyle = CSSProperties & { '--orbit-phase': number; '--dark-logo'?: string }
+type OrbitStyle = CSSProperties & {
+  '--orbit-phase': number
+  '--logo-image': string
+  '--logo-scale': number
+}
 
 export function AgentOrbit({ loading }: { loading: boolean }) {
   const [paused, setPaused] = useState(false)
@@ -32,20 +35,14 @@ export function AgentOrbit({ loading }: { loading: boolean }) {
 
   return <>
     <div className={styles.stage} aria-hidden="true" data-paused={paused || loading || undefined}>
-      {marks.map(({ src, darkSrc }, index) => {
+      {marks.map(({ src, visibleSize }, index) => {
         const style: OrbitStyle = {
           '--orbit-phase': (index + 0.5) / marks.length,
+          '--logo-image': `url("${src}")`,
+          '--logo-scale': 144 / visibleSize,
         }
-        if (darkSrc) style['--dark-logo'] = `url("${darkSrc}")`
 
-        return <img
-          key={src}
-          className={styles.mark}
-          src={src}
-          alt=""
-          style={style}
-          data-dark-logo={darkSrc ? '' : undefined}
-        />
+        return <span key={src} className={styles.mark} style={style} />
       })}
     </div>
     {!loading && <Button
