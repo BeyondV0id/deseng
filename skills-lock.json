@@ -79,6 +79,12 @@
       "skillPath": "skills/gather/SKILL.md",
       "computedHash": "207f09593a6a5c82386408fef744a941123016fb2137a7f984cf4d102b9cc64e"
     },
+    "hazeglow": {
+      "source": "hazeglow/hazeglow",
+      "sourceType": "github",
+      "skillPath": "skills/hazeglow/SKILL.md",
+      "computedHash": "591175cb928320c244ee006c4492abf63d89e77ffb3677e001dd16571ae69f19"
+    },
     "keyboard": {
       "source": "raphaelsalaja/skills",
       "sourceType": "github",

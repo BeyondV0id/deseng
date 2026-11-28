@@ -23,7 +23,6 @@ import { countLabel, countResources } from "@/lib/library-counts";
 import { fontWeights } from "@/lib/font-weight";
 import { useIcons } from "@/lib/icon-context";
 import type { LibraryMoodboard } from "@/lib/library-types";
-import { cn } from "@/lib/utils";
 import { pathForView } from "@/lib/view-path";
 import { NAV_SECTIONS } from "@/components/sidebar-preset/nav-data";
 import { SidebarAd } from "@/components/ads/sidebar-ad";
@@ -143,12 +142,7 @@ export function AppSidebar({
                 <ChevronRight
                   size={16}
                   aria-hidden="true"
-                  className={cn(
-                    "ml-auto shrink-0 transition-colors",
-                    selected === "Moodboard"
-                      ? "text-foreground"
-                      : "text-muted-foreground group-hover/menu-item:text-foreground group-focus-within/menu-item:text-foreground",
-                  )}
+                  className="ml-auto shrink-0 transition-colors"
                 />
               </SidebarMenuButton>
             </SidebarMenuItem>

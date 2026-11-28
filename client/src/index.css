@@ -1910,7 +1910,7 @@ h2 {
 }
 
 [data-sidebar="sidebar"] [data-sidebar="menu"] {
-  row-gap: 1px;
+  row-gap: 0;
 }
 
 [data-sidebar="sidebar"] [data-sidebar="menu-button"] > svg {
@@ -1922,8 +1922,12 @@ h2 {
   color: var(--hero-icon);
 }
 
-.app-sidebar [data-sidebar="menu-button"]:is(:hover, :focus-visible, [data-active="true"]) > svg:first-child {
+.app-sidebar [data-sidebar="menu-button"]:is(:focus-visible, [data-active="true"]) > svg:first-child {
   color: var(--hero-icon-active);
+}
+
+.app-sidebar [data-fluid-hover-active] > [data-sidebar="menu-button"] > svg:first-child {
+  color: var(--hover-foreground);
 }
 
 [data-sidebar="sidebar"] [data-sidebar="content"] {
@@ -1962,10 +1966,13 @@ h2 {
   font-variant-numeric: tabular-nums;
 }
 
-[data-sidebar="menu-item"]:hover .app-sidebar-count,
 [data-sidebar="menu-item"]:focus-within .app-sidebar-count,
 [data-sidebar="menu-item"]:has([data-sidebar="menu-button"][data-active="true"]) .app-sidebar-count {
   color: var(--foreground);
+}
+
+.app-sidebar [data-fluid-hover-active] .app-sidebar-count {
+  color: var(--hover-foreground);
 }
 
 /* The top bar's controls. The bar itself is the preset's `SidebarInsetTopbar`;
@@ -1973,9 +1980,7 @@ h2 {
    column on the left. It sits on the page ground, so scrolled content passes
    under it. */
 
-/* The bar's right cluster: favourites, submit and the account, three 40px
-   circles that match the height of the search pill. They close the bar, so
-   the search owns the middle and the actions own the corner. */
+/* The right cluster keeps its controls aligned with the search pill. */
 .app-navbar-actions {
   position: relative;
   z-index: 2;
@@ -1987,7 +1992,7 @@ h2 {
 }
 
 /* The visible faces sit inside a larger hit area to keep the bar aligned. */
-.app-navbar-actions :is(.app-navbar-icon, .app-navbar-signin, .app-navbar-submit),
+.app-navbar-actions :is(.app-navbar-signin, .app-navbar-submit),
 .app-menu-trigger {
   --navbar-control-face: var(--action-quiet-top);
   --navbar-control-edge: var(--action-quiet-ring);
@@ -2005,7 +2010,6 @@ h2 {
   font-size: var(--fs-body);
 }
 
-.app-navbar-actions .app-navbar-icon,
 .app-menu-trigger {
   --navbar-control-size: 28px;
   width: 40px;
@@ -2014,11 +2018,28 @@ h2 {
   color: var(--hero-icon);
 }
 
+.app-navbar-actions .app-navbar-favourites {
+  width: 40px;
+  min-width: 40px;
+  height: 40px;
+  min-height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--text-secondary);
+}
+
+.app-navbar-actions .app-navbar-favourites:is([aria-current="page"], :active:not(:disabled)) {
+  background: transparent;
+  color: var(--foreground);
+}
+
 .app-navbar-actions .app-navbar-submit {
   border-radius: var(--radius-control);
 }
 
-.app-navbar-actions :is(.app-navbar-icon, .app-navbar-signin, .app-navbar-submit)::before,
+.app-navbar-actions :is(.app-navbar-signin, .app-navbar-submit)::before,
 .app-menu-trigger::before {
   content: "";
   position: absolute;
@@ -2035,7 +2056,6 @@ h2 {
   transition: background-color var(--duration-fast) var(--ease-standard);
 }
 
-.app-navbar-actions .app-navbar-icon::before,
 .app-menu-trigger::before {
   inset-inline: calc((100% - var(--navbar-control-size)) / 2);
 }
@@ -2044,14 +2064,8 @@ h2 {
   box-shadow: inset 0 1px 0 var(--action-edge-highlight), var(--button-shadow);
 }
 
-.app-navbar-actions .app-navbar-icon[aria-current="page"] {
-  --navbar-control-face: var(--action-fill);
-  --navbar-control-edge: var(--action-fill);
-  color: var(--action-label);
-}
-
 @media (hover: hover) and (pointer: fine) {
-  .app-navbar-actions :is(.app-navbar-icon, .app-navbar-signin, .app-navbar-submit):hover:not(:disabled),
+  .app-navbar-actions :is(.app-navbar-signin, .app-navbar-submit):hover:not(:disabled),
   .app-menu-trigger:hover {
     --navbar-control-face: var(--hover);
     background: transparent;
@@ -2059,26 +2073,21 @@ h2 {
     box-shadow: none;
   }
 
-  .app-navbar-actions .app-navbar-icon[aria-current="page"]:hover {
-    --navbar-control-face: var(--action-fill-hover);
-    color: var(--action-label);
+  .app-navbar-actions .app-navbar-favourites:hover:not(:disabled) {
+    background: transparent;
+    color: var(--foreground);
   }
 
-  .app-navbar-actions .app-navbar-icon:not([aria-current]):hover,
   .app-menu-trigger:hover {
     color: var(--hero-icon-active);
   }
 }
 
-.app-navbar-actions :is(.app-navbar-icon, .app-navbar-signin, .app-navbar-submit):active:not(:disabled),
+.app-navbar-actions :is(.app-navbar-signin, .app-navbar-submit):active:not(:disabled),
 .app-menu-trigger:active {
   --navbar-control-face: var(--selected);
   background: transparent;
   box-shadow: none;
-}
-
-.app-navbar-actions .app-navbar-icon[aria-current="page"]:active {
-  --navbar-control-face: var(--action-fill-press);
 }
 
 /* The account is the one filled colour in the bar: a 40px disc carrying the
@@ -2122,7 +2131,7 @@ h2 {
 }
 
 @media (pointer: coarse) {
-  .app-navbar-actions :is(.app-navbar-icon, .app-navbar-signin, .app-navbar-submit),
+  .app-navbar-actions :is(.app-navbar-favourites, .app-navbar-signin, .app-navbar-submit),
   .app-menu-trigger {
     height: 44px;
     min-height: 44px;
@@ -2131,7 +2140,7 @@ h2 {
 
 /* On a phone these are finger targets, not 40px mouse targets. */
 @media (pointer: coarse) {
-  .app-navbar-actions .app-navbar-icon {
+  .app-navbar-actions .app-navbar-favourites {
     width: 44px;
     min-width: 44px;
     height: 44px;
@@ -2912,17 +2921,25 @@ h2 {
 /* The catalogue's opening. The heading is the page's largest line, the
    description sits under it. Both are centred and capped for readability. */
 .explore-hero {
+  --explore-hero-background: var(--page-background);
   --explore-hero-foreground: var(--foreground);
+  --explore-hero-secondary: var(--text-secondary);
   position: relative;
+  isolation: isolate;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   min-block-size: min(376px, calc(50vw + 88px));
-  padding: clamp(112px, 13vw, 152px) clamp(16px, 3vw, 36px) clamp(48px, 6vw, 78px);
+  padding: 64px clamp(16px, 3vw, 36px) clamp(96px, 12vw, 144px);
   margin: 0 calc(-1 * var(--page-content-gutter)) 40px;
   border-bottom: 1px solid var(--border);
   text-align: center;
+}
+
+.dark .explore-hero {
+  --explore-hero-foreground: white;
+  --explore-hero-secondary: color-mix(in srgb, white 78%, black);
 }
 
 .explore-hero-title,
@@ -2948,7 +2965,7 @@ h2 {
 .explore-hero-subtitle {
   max-inline-size: 48ch;
   margin: 12px 0 0;
-  color: var(--text-secondary);
+  color: var(--explore-hero-secondary);
   font-size: var(--text-sm);
   line-height: var(--leading-body);
   text-wrap: balance;
@@ -3320,7 +3337,7 @@ html.transitioning *::after {
     padding-right: 12px;
   }
 
-  .app-navbar-actions .app-navbar-icon {
+  .app-navbar-actions .app-navbar-favourites {
     display: none;
   }
 
@@ -3437,52 +3454,66 @@ html.transitioning *::after {
    holds the filing action at the name's right; the action keeps its column
    whether or not it is showing, so a card never reflows under the pointer. */
 .resource-card-caption {
+  --resource-action-size: 28px;
+  --resource-mark-size: 22px;
+  --resource-caption-top-row: max(var(--resource-action-size), calc(var(--text-base) * 1.35));
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: flex-start;
-  column-gap: 6px;
-  row-gap: 4px;
-  padding: 9px 2px 0;
+  grid-template-columns: calc(var(--resource-mark-size) + var(--space-2) - 2px) minmax(0, 1fr) auto var(--resource-action-size);
+  grid-template-rows: var(--resource-caption-top-row) calc(var(--text-xs) * 2.7);
+  column-gap: 2px;
+  padding-block: 6px;
 }
 
 .resource-card-content {
-  display: block;
+  display: grid;
+  grid-area: 1 / 1 / -1 / -1;
+  grid-template-columns: subgrid;
+  grid-template-rows: subgrid;
+  align-items: center;
+  gap: normal;
   min-width: 0;
-  flex: 1;
   padding: 0;
   color: inherit;
   text-decoration: none;
 }
 
-/* The controls beside the name: the save toggle and the moodboard action. They
-   keep their row whether or not they are showing, so the caption never
-   reflows as the pointer crosses the card. */
-.resource-card-tools {
-  display: flex;
-  flex: none;
-  align-items: center;
-  gap: 2px;
-  margin-top: -4px;
-  opacity: 0;
-  transform: translateY(3px);
-  transition:
-    opacity var(--duration-fast) var(--ease-standard),
-    transform var(--duration-fast) var(--ease-standard);
+.resource-card-content > .resource-card-mark {
+  grid-area: 1 / 1;
+  width: var(--resource-mark-size);
+  height: var(--resource-mark-size);
+  border-radius: var(--radius-control);
+  background: var(--surface-muted);
 }
 
-.resource-card:hover .resource-card-tools,
-.resource-card:focus-within .resource-card-tools,
-.resource-card-tools:has([data-state="open"]) {
-  opacity: 1;
-  transform: translateY(0);
+.resource-card-mark > img {
+  padding: 2px;
+  object-fit: contain;
+}
+
+.resource-card-content > .resource-name {
+  grid-area: 1 / 2;
+}
+
+.resource-card-content > .resource-description {
+  grid-area: 2 / 2 / 3 / -1;
+}
+
+.resource-card-tools {
+  grid-area: 1 / 3;
+  align-self: center;
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  transition: opacity var(--duration-fast) var(--ease-standard);
 }
 
 .resource-card-caption .resource-card-tool {
   display: grid;
-  width: 28px;
-  min-width: 28px;
-  height: 28px;
-  min-height: 28px;
+  width: var(--resource-action-size);
+  min-width: var(--resource-action-size);
+  height: var(--resource-action-size);
+  min-height: var(--resource-action-size);
   place-items: center;
   padding: 0;
   border: 0;
@@ -3492,46 +3523,57 @@ html.transitioning *::after {
   cursor: pointer;
   transition:
     background-color var(--duration-fast) var(--ease-standard),
-    color var(--duration-fast) var(--ease-standard);
+    color var(--duration-fast) var(--ease-standard),
+    opacity var(--duration-fast) var(--ease-standard),
+    transform var(--duration-fast) var(--ease-standard);
 }
 
-.resource-card-caption .resource-card-tool:is(:hover, [data-state="open"]) {
-  background: var(--hover);
-  color: var(--hero-icon-active);
+.resource-card-visit {
+  grid-area: 1 / 4;
+}
+
+.resource-card-content:active .resource-card-visit {
+  transform: scale(.97);
 }
 
 .resource-card-caption .resource-card-tool.is-favorite {
   color: var(--hero-icon-active);
 }
 
-@media (pointer: coarse) {
-  .resource-card-caption .resource-card-tool {
-    width: 44px;
-    min-width: 44px;
-    height: 44px;
-    min-height: 44px;
+.resource-card-caption .resource-card-tool:is(:hover, [data-state="open"]),
+.resource-card-content:focus-visible .resource-card-visit {
+  background: var(--hover);
+  color: var(--hover-foreground);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .resource-card:not(:hover, :has(:focus-visible), :has(.resource-card-tool[data-state="open"]))
+    :is(.resource-card-tools, .resource-card-visit) {
+    opacity: 0;
+    pointer-events: none;
   }
 }
 
-/* A finger has no hover, so the controls are simply there. */
-@media (hover: none) {
-  .resource-card-tools {
-    opacity: 1;
-    transform: none;
+@media (pointer: coarse) {
+  .resource-card-caption {
+    --resource-action-size: 44px;
   }
+}
+
+.resource-card .resource-name,
+.resource-card .resource-description {
+  display: block;
+  overflow: hidden;
+  min-width: 0;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  line-height: 1.35;
 }
 
 .resource-card .resource-name {
-  display: -webkit-box;
-  overflow: hidden;
-  min-height: 1.3em;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 1;
-  line-clamp: 1;
   color: var(--card-foreground);
-  font-size: var(--text-sm);
+  font-size: var(--text-base);
   font-weight: 500;
-  line-height: 1.3;
   letter-spacing: -.005em;
   transition: color var(--duration-fast) var(--ease-standard);
 }
@@ -3542,20 +3584,15 @@ html.transitioning *::after {
 }
 
 .resource-card .resource-description {
-  grid-column: 1 / -1;
-  min-height: 2.9em;
+  display: -webkit-box;
+  align-self: start;
   color: var(--text-secondary);
-  font-size: var(--text-sm);
+  font-size: var(--text-xs);
   font-weight: 400;
-  line-height: 1.45;
-  line-clamp: 2;
+  white-space: normal;
   overflow-wrap: anywhere;
-  text-decoration: none;
-  transition: color var(--duration-fast) var(--ease-standard);
-}
-
-.resource-card .resource-description:hover {
-  color: var(--foreground);
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
 }
 
 /* -- The drawer and the shelf pages read the same heading scale ----------- */
@@ -4739,18 +4776,19 @@ html.transitioning *::after {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .app-navbar-actions :is(.app-navbar-icon, .app-navbar-signin, .app-navbar-submit)::before,
+  .app-navbar-actions :is(.app-navbar-signin, .app-navbar-submit)::before,
   .app-menu-trigger,
   .app-menu-trigger::before,
   .app-action-primary,
   .app-action-secondary,
   .resource-card-tools,
-  .resource-card-caption .resource-card-tool {
+  .resource-card-caption .resource-card-tool,
+  .resource-card-content:active .resource-card-visit {
     transition: none;
     transform: none;
   }
 
-  .app-navbar-actions :is(.app-navbar-icon, .app-navbar-signin, .app-navbar-submit)::before,
+  .app-navbar-actions :is(.app-navbar-signin, .app-navbar-submit)::before,
   .app-menu-trigger::before {
     transform: translateY(-50%);
   }

@@ -772,6 +772,7 @@ const SidebarMenuItem = forwardRef<HTMLLIElement, SidebarMenuItemProps>(
         <li
           ref={refCb}
           data-sidebar="menu-item"
+          data-fluid-hover-active={item.isHovered ? "" : undefined}
           className={cn("group/menu-item relative", className)}
           {...props}
         >

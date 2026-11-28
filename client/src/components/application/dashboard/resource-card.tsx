@@ -1,9 +1,10 @@
 import { useState } from 'react'
-import { Bookmark, BookmarkFilled, Check, Folder, Plus } from '@/components/icons'
+import { ArrowUpRight, Bookmark, BookmarkFilled, Check, Folder, Plus } from '@/components/icons'
 import { Card } from '@/components/card'
 import { cn } from '@/lib/utils'
 import type { LibraryMoodboard } from '@/lib/library-types'
 import type { Resource } from '@/catalog'
+import { Avatar } from '@/components/arc/avatar/avatar'
 import { Tooltip } from '@/components/arc/tooltip/tooltip'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/arc/popover/popover'
 import { Button } from '@/components/arc/button/button'
@@ -53,6 +54,7 @@ export function ResourceCard({ resource, moodboards, signedIn, onRequireAccount,
       target="_blank"
       rel="noreferrer"
       aria-label={`Visit ${title}`}
+      tabIndex={-1}
     >
       {previewImage
         ? <img
@@ -68,7 +70,20 @@ export function ResourceCard({ resource, moodboards, signedIn, onRequireAccount,
     </a>
     <div className="resource-card-caption">
       <a className="resource-card-content" href={resource.url} target="_blank" rel="noreferrer">
+        <Avatar
+          className="resource-card-mark"
+          name={title}
+          size="sm"
+          src={resource.faviconUrl ?? undefined}
+          aria-hidden="true"
+        />
         <span className="resource-name">{title}</span>
+        {resource.description && (
+          <span className="resource-description" title={resource.description}>{resource.description}</span>
+        )}
+        <span className="resource-card-tool resource-card-visit" aria-hidden="true">
+          <ArrowUpRight size={15} />
+        </span>
       </a>
       {/* The card's controls sit beside the name rather than over the artwork:
           the picture belongs to the site, the caption to the library. */}
@@ -115,13 +130,6 @@ export function ResourceCard({ resource, moodboards, signedIn, onRequireAccount,
           </PopoverContent>
         </Popover>
       </div>
-      <a
-        className="resource-description"
-        href={resource.url}
-        target="_blank"
-        rel="noreferrer"
-        title={resource.description}
-      >{resource.description}</a>
     </div>
   </Card>
 }

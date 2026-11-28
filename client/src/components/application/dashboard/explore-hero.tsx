@@ -1,9 +1,9 @@
-import { AgentOrbit } from './agent-orbit'
+import { ExploreHeroGlow } from './explore-hero-glow'
 import { ExploreHeroPrompt } from './explore-hero-prompt'
 
-export function ExploreHero({ loading = false }: { loading?: boolean }) {
+export function ExploreHero() {
   return <header className="explore-hero">
-    <AgentOrbit loading={loading} />
+    <ExploreHeroGlow />
     <h1 className="explore-hero-title">Give your AI agents a taste</h1>
     <p className="explore-hero-subtitle">Browse curated sites, components, and tools for your next build.</p>
     <ExploreHeroPrompt />

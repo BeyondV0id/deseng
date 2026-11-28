@@ -1,0 +1,17 @@
+.backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: clip;
+  background: var(--explore-hero-background);
+}
+
+.digits {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.filter {
+  position: absolute;
+}

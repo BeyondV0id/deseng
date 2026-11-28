@@ -36,7 +36,7 @@ export function CatalogStatus({ status, onRetry }: {
   return <div className="dashboard-main" aria-busy="true">
     <div className="page-content">
       <section className="resource-library" aria-label="Resources">
-        <ExploreHero loading />
+        <ExploreHero />
         {/* One band per row, with a title line and a track of card-shaped
             placeholders. The band is a `resource-rail` and the card is a
             `resource-card`, so the header height, the track's gap, the card's
@@ -50,8 +50,10 @@ export function CatalogStatus({ status, onRetry }: {
               {Array.from({ length: LOADING_CARDS }, (_, card) => <div className="resource-card" key={card}>
                 <span className="resource-preview catalog-skeleton-preview" />
                 <div className="resource-card-caption">
-                  <span className="resource-name catalog-skeleton-name" />
-                  <span className="resource-description catalog-skeleton-description"><span /><span /></span>
+                  <span className="resource-card-content">
+                    <span className="resource-card-mark" />
+                    <span className="resource-name catalog-skeleton-name" />
+                  </span>
                 </div>
               </div>)}
             </div>

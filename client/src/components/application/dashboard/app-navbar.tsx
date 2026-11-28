@@ -1,4 +1,4 @@
-import { Bookmark, Setting4 } from '@/components/icons'
+import { Bookmark, BookmarkFilled, Setting4 } from '@/components/icons'
 import { Button } from '@/components/arc/button/button'
 import { UserMenu } from '@/components/arc/user-menu/user-menu'
 import { AuthOverlay } from '@/components/auth/auth-overlay'
@@ -134,12 +134,12 @@ export function AppNavbar({
       <Button
         variant="ghost"
         size="sm"
-        className="app-navbar-icon"
+        className="app-navbar-favourites"
         aria-label="Favourites"
         aria-current={selected === 'Favorites' ? 'page' : undefined}
         onClick={() => onSelect('Favorites')}
       >
-        <Bookmark size={18} />
+        {selected === 'Favorites' ? <BookmarkFilled size={18} /> : <Bookmark size={18} />}
       </Button>
       <Button
         variant="secondary"
