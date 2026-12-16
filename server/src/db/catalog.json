@@ -3101,6 +3101,12 @@
       "url": "https://macbartender.com/",
       "description": "Utility",
       "category": "Mac utilities"
+    },
+    {
+      "name": "Windsurf",
+      "url": "https://windsurf.com",
+      "description": "AI editor with a collaborative agent mode.",
+      "category": "Code agents"
     }
   ]
 }
