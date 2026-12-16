@@ -1,6 +1,5 @@
 node_modules/
 dist/
-dist-cjs/
 .playwright-mcp/
 dist-ssr/
 *.local

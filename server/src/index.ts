@@ -1,6 +1,5 @@
 import { existsSync } from 'node:fs'
 import path from 'node:path'
-import { fileURLToPath } from 'node:url'
 import express, { type ErrorRequestHandler } from 'express'
 import { toNodeHandler } from 'better-auth/node'
 import { auth, enabledSocialProviders } from './auth.js'
@@ -10,19 +9,14 @@ import { contactRouter } from './routes/contact.js'
 import { libraryRouter } from './routes/library.js'
 
 /**
- * This module's directory in ESM. The Vercel service build bundles the server
- * to CommonJS, where `import.meta.url` is undefined and bundling leaves it
- * empty, so fall back to the working directory: there the SPA is never under
- * `client/dist` anyway (the client service serves it), and the existsSync
- * guard below keeps local behaviour identical.
+ * This entry file's directory, from the process entry path rather than
+ * `import.meta.url`: the Vercel service build compiles this package to
+ * CommonJS, where `import.meta` is a parse error, and the entry path works
+ * in every other context too (tsx dev points it at src/, production at
+ * dist/, and a bundled function at its own root, where no client/dist
+ * exists and the guard below leaves the API mounted on its own).
  */
-const here = (() => {
-  try {
-    return path.dirname(fileURLToPath(import.meta.url))
-  } catch {
-    return process.cwd()
-  }
-})()
+const here = path.dirname(path.resolve(process.argv[1] ?? 'index.js'))
 /** The built SPA, served from this process in production. */
 const clientDist = path.resolve(here, '../../client/dist')
 

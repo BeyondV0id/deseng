@@ -8,8 +8,8 @@
     "server": {
       "root": "server",
       "framework": "express",
-      "buildCommand": "npm run build:cjs",
-      "entrypoint": "index.js"
+      "buildCommand": "tsc -p tsconfig.cjs.json",
+      "entrypoint": "dist/index.js"
     }
   },
   "rewrites": [
