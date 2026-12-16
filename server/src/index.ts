@@ -5,6 +5,7 @@ import express, { type ErrorRequestHandler } from 'express'
 import { toNodeHandler } from 'better-auth/node'
 import { auth, enabledSocialProviders } from './auth.js'
 import { catalogRouter } from './routes/catalog.js'
+import { contactRouter } from './routes/contact.js'
 import { libraryRouter } from './routes/library.js'
 
 const here = path.dirname(fileURLToPath(import.meta.url))
@@ -31,6 +32,10 @@ app.get('/api/config', (_request, response) => {
   response.json({ socialProviders: enabledSocialProviders })
 })
 
+// Order matters: `libraryRouter` guards every path under `/api` with a session,
+// so the public Contact route is mounted ahead of it and the owner routes keep
+// their own guard.
+app.use('/api', contactRouter)
 app.use('/api', catalogRouter)
 app.use('/api', libraryRouter)
 

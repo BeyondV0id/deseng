@@ -11,15 +11,17 @@ type Mail = {
   subject: string
   html: string
   text: string
+  /** Where a reply goes when the message is not from the library itself. */
+  replyTo?: string
 }
 
 const resendEndpoint = 'https://api.resend.com/emails'
 
-export async function sendMail({ to, subject, html, text }: Mail) {
+export async function sendMail({ to, subject, html, text, replyTo }: Mail) {
   const apiKey = process.env.RESEND_API_KEY
 
   if (!apiKey) {
-    console.info(`\n[email] ${subject} -> ${to}\n${text}\n`)
+    console.info(`\n[email] ${subject} -> ${to}${replyTo ? ` (reply to ${replyTo})` : ''}\n${text}\n`)
     return
   }
 
@@ -32,7 +34,7 @@ export async function sendMail({ to, subject, html, text }: Mail) {
       Authorization: `Bearer ${apiKey}`,
       'Content-Type': 'application/json',
     },
-    body: JSON.stringify({ from, to: [to], subject, html, text }),
+    body: JSON.stringify({ from, to: [to], subject, html, text, ...(replyTo ? { reply_to: replyTo } : {}) }),
   })
 
   if (!response.ok) {
@@ -83,4 +85,46 @@ export async function sendPasswordResetEmail({ to, name, url }: { to: string; na
 </html>`
 
   await sendMail({ to, subject, html, text })
+}
+
+/**
+ * A message from the Contact page. It wears the same shell as the reset mail so
+ * both read as one library, and the visitor's address rides on `reply_to` so
+ * the owner can answer from their own inbox without copying it anywhere.
+ */
+export async function sendContactEmail({ to, name, email, subject, message }: {
+  to: string
+  name: string
+  email: string
+  subject: string
+  message: string
+}) {
+  const from = `${name} <${email}>`
+  // The subject becomes a mail header, so a stray line break is folded into a
+  // space rather than handed to the provider as one.
+  const line = subject.replace(/\s+/g, ' ').trim()
+  const text = [
+    `${from} sent a message from the Contact page.`,
+    '',
+    message,
+    '',
+    `Reply to this message and it goes to ${name} at ${email}.`,
+  ].join('\n')
+
+  const html = `<!doctype html>
+<html lang="en">
+  <body style="margin:0;padding:32px 16px;background:#fafafa;font-family:Inter,-apple-system,Segoe UI,sans-serif;color:#151515;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:480px;margin:0 auto;background:#ffffff;border:1px solid #e5e7eb;border-radius:16px;">
+      <tr>
+        <td style="padding:28px 28px 8px;font-size:15px;line-height:1.6;">
+          <p style="margin:0 0 16px;color:#6b6b6b;font-size:13px;">${escapeHtml(from)} sent a message from the Contact page.</p>
+          <p style="margin:0 0 24px;padding:16px;border:1px solid #e5e7eb;border-radius:12px;background:#fafafa;white-space:pre-wrap;">${escapeHtml(message)}</p>
+          <p style="margin:0;padding-top:16px;border-top:1px solid #e5e7eb;color:#6b6b6b;font-size:13px;">Reply to this message and it goes to ${escapeHtml(name)} at ${escapeHtml(email)}.</p>
+        </td>
+      </tr>
+    </table>
+  </body>
+</html>`
+
+  await sendMail({ to, subject: line, html, text, replyTo: email })
 }

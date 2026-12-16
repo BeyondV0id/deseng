@@ -1,0 +1,89 @@
+/* The Contact page reads as one form in the reading column: a title, the
+   fields, and one sentence about where the message lands. Nothing floats. */
+
+.contact {
+  max-width: 920px;
+  min-width: 0;
+  scroll-margin-top: 76px;
+}
+
+.form {
+  display: flex;
+  max-width: 640px;
+  flex-direction: column;
+  gap: var(--space-6);
+  margin-top: var(--space-8);
+}
+
+/* Name and email share a row while there is one to share; the two fields are
+   read together, and the message below gets the full measure. */
+.pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+.note {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.error {
+  margin: 0;
+  color: var(--danger);
+  font-size: var(--text-sm);
+  line-height: var(--leading-body);
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-start;
+}
+
+/* The confirmation takes the form's place, so the page does not ask for a
+   second copy of a message already sent. */
+.sent {
+  max-width: 640px;
+  margin: var(--space-8) 0 0;
+  padding: var(--space-4) var(--space-6);
+  border-radius: var(--radius-card);
+  background: var(--surface-muted);
+  color: var(--text-primary);
+  font-size: var(--text-sm);
+  line-height: 1.6;
+  animation: settle var(--duration-standard) var(--ease-enter) both;
+}
+
+@keyframes settle {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Off-screen, not `display:none`: a hidden field is what a script looks for. */
+.honeypot {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 639px) {
+  .pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sent {
+    padding: var(--space-4);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sent {
+    animation: none;
+  }
+}

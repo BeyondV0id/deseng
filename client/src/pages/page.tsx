@@ -31,7 +31,7 @@ import { usePageMeta } from '@/hooks/use-page-meta'
 import { siteDescription, siteTitle } from '@/lib/site-brand'
 import { deleteUser, listAccounts, signOut, updateUser } from '@/lib/auth-client'
 import { categoryFromView, categoryView, comparePopularity, collectionById, type Resource } from '@/catalog'
-import { allResources, favorites, infoView, legalViews, moodboardShelf, pathForView, sponsorView, submitView, viewForPath } from '@/lib/view-path'
+import { allResources, contactView, favorites, infoView, legalViews, moodboardShelf, pathForView, sponsorView, submitView, viewForPath } from '@/lib/view-path'
 
 /** The view strings the app reasons in; their addresses live in `view-path`. */
 const views = { allResources, favorites, moodboardShelf, infoView }
@@ -39,7 +39,7 @@ const views = { allResources, favorites, moodboardShelf, infoView }
 /** Favourites and moodboards live on an account; a shelf, a tag and info do not. */
 function needsAccount(view: string) {
   if (view === views.favorites || view === views.moodboardShelf) return true
-  if (view === views.infoView || view === sponsorView || legalViews.includes(view as typeof legalViews[number])) return false
+  if (view === views.infoView || view === sponsorView || view === contactView || legalViews.includes(view as typeof legalViews[number])) return false
   return view !== views.allResources
     && collectionById(view) === undefined
     && categoryFromView(view) === null
@@ -510,6 +510,7 @@ export default function Page() {
   const subheading = view === 'All resources' ? 'A curated collection of interfaces, interactions and details that caught our eye.'
       : view === 'Info' ? infoDescription
         : view === 'Sponsor' ? sponsorDescription
+        : view === 'Contact' ? 'Write to the person who keeps Reference about a question, a broken link, or a placement.'
         : legalPage ? legalPage.summary
       : view === 'Favorites' ? 'A personal shortlist of ideas you want to revisit.'
         : tag ? `Every entry filed under this tag, in the library's order.`

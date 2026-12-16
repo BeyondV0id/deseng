@@ -10,6 +10,7 @@ import { InfoContent } from './info-content'
 import { LegalContent, legalDocuments } from './legal-content'
 import { SponsorContent } from './sponsor-content'
 import { SubmitSection } from './submit-section'
+import { ContactContent } from './contact-content'
 
 type DashboardProps = {
   view: string
@@ -92,6 +93,8 @@ export function Dashboard(props: DashboardProps) {
             ? <SponsorContent />
             : view === 'Submit'
               ? <SubmitSection onSubmit={onSubmitResource} />
+            : view === 'Contact'
+              ? <ContactContent />
             : legalDocuments[view]
             ? <LegalContent page={legalDocuments[view]} />
           : view === 'All resources'

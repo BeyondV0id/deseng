@@ -1,5 +1,5 @@
 import type { Resource } from '@/catalog'
-import type { LibraryMoodboard, LibrarySubmission } from '@/lib/library-types'
+import type { LibraryMoodboard, LibrarySubmission, SubmissionState } from '@/lib/library-types'
 
 /**
  * The client's whole view of the API. One fetch helper, one error type, and
@@ -8,6 +8,41 @@ import type { LibraryMoodboard, LibrarySubmission } from '@/lib/library-types'
 
 export type SocialProvider = 'google' | 'github'
 export type ServerConfig = { socialProviders: SocialProvider[] }
+
+/** What the Contact page sends. The server trims and caps every field. */
+export type ContactMessage = {
+  name: string
+  email: string
+  subject: string
+  message: string
+  /** A field no person fills in. When it carries anything, the send is dropped. */
+  website?: string
+}
+
+/**
+ * One submission as the owner reads it on `/admin`: the entry, who sent it,
+ * when it arrived, and where its review stands. Wider than the author's own
+ * `LibrarySubmission` because the owner decides, so it carries the submitter.
+ */
+export type AdminSubmission = {
+  id: string
+  name: string
+  url: string
+  description: string
+  category: string
+  faviconUrl: string | null
+  imageUrl: string | null
+  submittedAt: string
+  state: SubmissionState
+  submittedBy: { name: string; email: string } | null
+}
+
+export type SubmissionCounts = {
+  pending: number
+  approved: number
+  declined: number
+  total: number
+}
 
 export class ApiError extends Error {
   status: number
@@ -74,4 +109,24 @@ export const api = {
       method: 'PATCH',
       body: JSON.stringify(patch),
     }),
+
+  /** The Contact page's message. Public: sending one asks for no account. */
+  contact: (input: ContactMessage) =>
+    request<{ ok: true }>('/api/contact', {
+      method: 'POST',
+      body: JSON.stringify(input),
+    }),
+
+  /** Owner-only reads and writes. Every call answers 403 to an account off the list. */
+  adminSubmissions: () =>
+    request<{ submissions: AdminSubmission[]; counts: SubmissionCounts }>('/api/admin/submissions'),
+
+  setSubmissionState: (id: string, state: SubmissionState) =>
+    request<{ submission: AdminSubmission }>(`/api/admin/submissions/${id}`, {
+      method: 'PATCH',
+      body: JSON.stringify({ state }),
+    }),
+
+  deleteSubmission: (id: string) =>
+    request<{ id: string }>(`/api/admin/submissions/${id}`, { method: 'DELETE' }),
 }

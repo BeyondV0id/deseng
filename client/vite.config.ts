@@ -36,6 +36,7 @@ function siteOrigin(value: string | undefined): string | undefined {
 const publicPages = new Map([
   ...collections.map(({ id, description }) => [`/${id.toLowerCase()}`, { name: id, description }] as const),
   ['/info', { name: 'Info', description: 'Design resources, tools, and references, all in one place.' }],
+  ['/contact', { name: 'Contact', description: 'Write to the person who keeps Reference about a question, a broken link, or a placement.' }],
   ['/sponsor', { name: 'Sponsor', description: 'Sponsor Reference with a one-time booking for the sidebar or both the sidebar and Featured Tools.' }],
   ['/privacy', { name: 'Privacy', description: 'What Reference stores, why it is needed, and the choices you have.' }],
   ['/terms', { name: 'Terms', description: 'The basic rules for browsing, saving, and contributing to Reference.' }],
@@ -48,6 +49,7 @@ const privatePages = new Map([
   ['/favorites', 'Favourites'],
   ['/moodboards', 'Moodboards'],
   ['/submissions', 'My submissions'],
+  ['/admin', 'Submissions'],
   ['/submit', 'Submit a resource'],
   ['/sign-in', 'Sign in'],
   ['/sign-up', 'Sign up'],
