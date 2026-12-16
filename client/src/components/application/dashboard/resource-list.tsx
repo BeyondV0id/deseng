@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { Folder, Heart, MoreHorizontal, Pen, Plus, Search, Trash } from '@/components/icons'
 import { Button } from '@/components/arc/button/button'
 import { EmptyState } from '@/components/arc/empty-state/empty-state'
@@ -9,6 +9,10 @@ import type { LibraryMoodboard } from '@/lib/library-types'
 import { ResourceGrid } from './resource-grid'
 import { ResourceGroups } from './resource-groups'
 import { ResourceSectionHeader } from './resource-section-header'
+
+/** Cards per batch in a shelf grid: twelve rows of three at the widest size,
+ *  nine at four across, so the first paint never carries the whole shelf. */
+const PAGE_SIZE = 36
 
 type ResourceListProps = {
   heading: string
@@ -56,6 +60,27 @@ export function ResourceList({ heading, subheading, resources, view, moodboards,
   const active = activeCategory !== null && categories.includes(activeCategory) ? activeCategory : null
   const visible = active ? resources.filter(resource => resource.category === active) : resources
 
+  // A shelf can hold hundreds of entries; rendering them all at once makes
+  // the first paint carry the whole shelf. The grid draws a page at a time
+  // and grows as the end approaches, so what is on screen stays bounded.
+  const [shown, setShown] = useState(PAGE_SIZE)
+  const sentinelRef = useRef<HTMLDivElement | null>(null)
+  useEffect(() => { setShown(PAGE_SIZE) }, [view, active])
+  const showMore = () => setShown(current => Math.min(current + PAGE_SIZE, visible.length))
+  useEffect(() => {
+    const sentinel = sentinelRef.current
+    if (!sentinel || shown >= visible.length) return
+    if (typeof IntersectionObserver === 'undefined') return
+    const observer = new IntersectionObserver(
+      entries => { if (entries.some(entry => entry.isIntersecting)) showMore() },
+      { rootMargin: '800px 0px' },
+    )
+    observer.observe(sentinel)
+    return () => observer.disconnect()
+    // showMore reads the current lengths; shown/visible.length are its inputs.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [shown, visible.length])
+
   // The moodboard's own actions, kept off its card: the card is a target, the
   // page it opens is where the moodboard can be renamed or removed.
   const currentMoodboard = moodboards.find(moodboard => moodboard.id === view)
@@ -95,7 +120,16 @@ export function ResourceList({ heading, subheading, resources, view, moodboards,
           onOpenCategory={category => onOpenShelf(categoryView(category))}
           {...handlers}
         />
-        : <ResourceGrid resources={visible} {...handlers} />}
+        : <>
+          <ResourceGrid resources={visible.slice(0, shown)} {...handlers} />
+          {shown < visible.length && <>
+            <div ref={sentinelRef} aria-hidden="true" />
+            <div className="resource-list-more">
+              <p role="status">Showing {Math.min(shown, visible.length)} of {visible.length}</p>
+              <Button variant="secondary" size="sm" onClick={showMore}>Show more</Button>
+            </div>
+          </>}
+        </>}
     </section>
   }
 

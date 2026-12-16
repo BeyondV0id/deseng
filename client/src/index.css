@@ -514,6 +514,22 @@ h2 {
   gap: var(--space-4);
 }
 
+/* The grid's foot: how much of the shelf is on screen, and the way to more
+   of it for anyone who reached the end without scrolling into the sentinel. */
+.resource-list-more {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+.resource-list-more p {
+  margin: 0;
+}
+
 .moodboard-library-page {
   width: min(100%, 930px);
   padding-top: 26px;
