@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url'
 import express, { type ErrorRequestHandler } from 'express'
 import { toNodeHandler } from 'better-auth/node'
 import { auth, enabledSocialProviders } from './auth.js'
+import { adminRouter } from './routes/admin.js'
 import { catalogRouter } from './routes/catalog.js'
 import { contactRouter } from './routes/contact.js'
 import { libraryRouter } from './routes/library.js'
@@ -36,6 +37,7 @@ app.get('/api/config', (_request, response) => {
 // so the public Contact route is mounted ahead of it and the owner routes keep
 // their own guard.
 app.use('/api', contactRouter)
+app.use('/api', adminRouter)
 app.use('/api', catalogRouter)
 app.use('/api', libraryRouter)
 

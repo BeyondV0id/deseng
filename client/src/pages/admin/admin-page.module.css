@@ -1,0 +1,406 @@
+/*
+ * The owner's review queue. It is a page of its own, outside the app shell, so
+ * this file owns the ground and the column as well as the list. The only
+ * surfaces are the page and the hairlines: a row is a row, never a card inside
+ * a card.
+ */
+
+.page {
+  min-height: 100dvh;
+  /* The page ground, not `--page-background`: that token is only set inside
+     `.app-shell`, which this page sits outside of. `--background` is defined
+     in both themes and keeps `--surface-muted` a step off the page in the
+     direction each theme uses. */
+  background: var(--background);
+  color: var(--text-primary);
+}
+
+.shell {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  width: min(100%, 1040px);
+  margin: 0 auto;
+  padding: clamp(20px, 4vw, 40px) clamp(16px, 4vw, 40px) clamp(32px, 6vw, 64px);
+  /* A standalone page is the top of the screen, so it takes the notch. */
+  padding-top: calc(clamp(20px, 4vw, 40px) + env(safe-area-inset-top, 0px));
+}
+
+/* -- The way out ----------------------------------------------------------- */
+
+.brand {
+  display: inline-flex;
+  width: fit-content;
+  min-height: 44px;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--text-primary);
+  font-family: var(--font-heading);
+  font-size: var(--text-sm);
+  letter-spacing: -.01em;
+  text-decoration: none;
+  transition:
+    opacity var(--duration-fast) var(--ease-standard),
+    transform var(--duration-fast) var(--ease-standard);
+}
+
+.brand:hover {
+  opacity: .72;
+}
+
+.brand:active {
+  transform: scale(.97);
+}
+
+/* -- The page's own words -------------------------------------------------- */
+
+.intro {
+  display: flex;
+  flex-direction: column;
+}
+
+.title {
+  margin: 0;
+  color: var(--text-primary);
+  font-family: var(--font-heading);
+  font-size: clamp(26px, 3.2vw, 32px);
+  font-weight: 500;
+  letter-spacing: -.03em;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+.lead {
+  max-width: 58ch;
+  margin: var(--space-2) 0 0;
+  color: var(--text-description);
+  font-size: var(--text-base);
+  letter-spacing: -.01em;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+/* -- The readout ----------------------------------------------------------- */
+
+/* A band with a hairline above and below, so four numbers read as one line of
+   data rather than four separate blocks. */
+.readout {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-5) clamp(28px, 6vw, 72px);
+  padding-block: var(--space-5);
+  border-block: 1px solid var(--border);
+}
+
+.stat {
+  min-width: 0;
+}
+
+/* -- The filter ------------------------------------------------------------ */
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+/* The control scrolls inside itself when the labels outrun the phone, so it
+   never pushes the page sideways. */
+.filters {
+  flex: 0 1 auto;
+  min-width: 0;
+}
+
+.alert {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  margin: 0;
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  background: var(--surface-muted);
+  color: var(--text-primary);
+  font-size: var(--text-sm);
+  line-height: var(--leading-body);
+}
+
+.alert svg {
+  flex: none;
+  margin-top: 2px;
+  color: var(--danger);
+}
+
+/* -- The queue ------------------------------------------------------------- */
+
+.list {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  border-bottom: 1px solid var(--border);
+  list-style: none;
+}
+
+.item {
+  border-top: 1px solid var(--border);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-areas: "mark copy actions";
+  align-items: start;
+  gap: var(--space-2) var(--space-4);
+  padding-block: var(--space-4);
+}
+
+.mark {
+  grid-area: mark;
+  padding-top: 2px;
+}
+
+.copy {
+  display: block;
+  grid-area: copy;
+  min-width: 0;
+}
+
+.headingLine {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+/* A long name is cut at one line, so it never widens the row or shoves its
+   state badge off the edge. Its hit area is 44px tall without adding height:
+   the padding is cancelled by the same margin. */
+.name {
+  min-width: 0;
+  overflow: hidden;
+  margin-block: -11px;
+  padding-block: 11px;
+  color: var(--text-primary);
+  font-size: var(--text-base);
+  font-weight: 500;
+  letter-spacing: -.01em;
+  line-height: var(--leading-body);
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 3px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transition: text-decoration-color var(--duration-fast) var(--ease-standard);
+}
+
+.name:hover {
+  text-decoration-color: currentColor;
+}
+
+.name:active {
+  color: var(--text-secondary);
+}
+
+.state {
+  flex: 0 0 auto;
+}
+
+/* Two lines at most: a row's height is set by the list, not by how much its
+   author wrote. */
+.description {
+  display: -webkit-box;
+  margin: var(--space-2) 0 0;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+  line-height: var(--leading-body);
+}
+
+/* The meta line is one step lighter than the description, but still reads at
+   12px: `--text-tertiary` is decorative only, so it is not used for words
+   here. */
+.meta {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-2);
+  margin: var(--space-3) 0 0;
+  color: var(--text-description);
+  font-size: var(--text-xs);
+  line-height: var(--leading-body);
+}
+
+.metaDot {
+  width: 3px;
+  height: 3px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--text-tertiary);
+}
+
+.category {
+  white-space: nowrap;
+}
+
+.host {
+  min-width: 0;
+  max-width: 28ch;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* The sender is a name and an address; both are cut rather than wrapped, so a
+   long address cannot stretch the row. They keep the meta line's colour, so
+   neither half is read as less real than the other. */
+.sender {
+  display: inline-flex;
+  min-width: 0;
+  max-width: 100%;
+  align-items: baseline;
+  gap: var(--space-2);
+}
+
+.senderName {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.senderEmail {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.actions {
+  display: flex;
+  grid-area: actions;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+/* -- The states ------------------------------------------------------------ */
+
+.stateBlock {
+  border-top: 1px solid var(--border);
+}
+
+/* The in-flight list: the same row shapes as the loaded ones, drawn in resting
+   fills so a real row never flashes in underneath. */
+.skeletonMark {
+  width: 36px;
+  height: 36px;
+  grid-area: mark;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  background: var(--surface-muted);
+}
+
+.skeletonBar {
+  display: block;
+  height: 10px;
+  margin-top: var(--space-2);
+  border-radius: var(--radius-control);
+  background: var(--surface-muted);
+}
+
+.skeletonBar:first-child {
+  margin-top: 0;
+}
+
+.skeletonName {
+  width: 42%;
+  height: 13px;
+}
+
+.skeletonDescription {
+  width: 86%;
+}
+
+.skeletonMeta {
+  width: 34%;
+}
+
+/* -- The confirmation ------------------------------------------------------ */
+
+.dialogNote {
+  margin: 0;
+  color: var(--text-secondary);
+}
+
+.dialogError {
+  margin: var(--space-3) 0 0;
+  color: var(--danger);
+}
+
+.dialogActions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-2);
+  margin-top: var(--space-5);
+}
+
+/* -- Narrower ------------------------------------------------------------- */
+
+@media (max-width: 860px) {
+  .row {
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas:
+      "mark copy"
+      ". actions";
+  }
+
+  .actions {
+    padding-top: var(--space-2);
+  }
+}
+
+@media (max-width: 560px) {
+  .row {
+    grid-template-areas:
+      "mark copy"
+      "actions actions";
+    gap: var(--space-3);
+  }
+
+  .actions {
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 480px) {
+  .readout {
+    gap: var(--space-4) var(--space-6);
+  }
+
+  /* The three actions keep their 44px targets and split the row instead of
+     overflowing it. */
+  .actions button {
+    flex: 1 1 auto;
+  }
+
+  .host {
+    max-width: 20ch;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brand,
+  .name {
+    transition: none;
+  }
+
+  .brand:active {
+    transform: none;
+  }
+}

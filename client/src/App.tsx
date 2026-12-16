@@ -1,5 +1,6 @@
 import { Route, Routes } from 'react-router-dom'
-import { GuestOnly } from '@/components/auth/auth-provider'
+import { GuestOnly, RequireAuth } from '@/components/auth/auth-provider'
+import { AdminPage } from '@/pages/admin/admin-page'
 import AuthPage from '@/pages/auth/auth-page'
 import ForgotPasswordPage from '@/pages/auth/forgot-password'
 import ResetPasswordPage from '@/pages/auth/reset-password'
@@ -20,6 +21,7 @@ export default function App() {
     <Route path="/sign-up" element={<GuestOnly><AuthPage mode="sign-up" /></GuestOnly>} />
     <Route path="/forgot-password" element={<GuestOnly><ForgotPasswordPage /></GuestOnly>} />
     <Route path="/reset-password" element={<GuestOnly><ResetPasswordPage /></GuestOnly>} />
+    <Route path="/admin" element={<RequireAuth><AdminPage /></RequireAuth>} />
     <Route path="/*" element={<Page />} />
   </Routes>
 }

@@ -1,5 +1,5 @@
 import { Router } from 'express'
-import { asc, desc, eq, sql } from 'drizzle-orm'
+import { and, asc, desc, eq, isNull, ne, or, sql } from 'drizzle-orm'
 import { db } from '../db/index.js'
 import { resource, userResource } from '../db/schema.js'
 import { serializeResource, serializeSubmission } from '../lib/serialize.js'
@@ -13,12 +13,34 @@ export const catalogRouter = Router()
  * The catalogue, in its fixed order, with this account's favourites and
  * filings folded in. Reading it does not require a session: the app asks for
  * one before it renders, but the catalogue itself is shared and public.
+ *
+ * A submission waits in review, so it is only part of that shared catalogue
+ * once it is approved. The filter is in the query rather than in the client,
+ * because an entry that has not been approved must not travel to anyone.
  */
 catalogRouter.get('/catalog', loadSession, async (_request, response) => {
   const userId = response.locals.session?.user.id
 
   const [rows, states] = await Promise.all([
-    db.select().from(resource).orderBy(asc(resource.rank), asc(resource.name)),
+    db
+      .select()
+      .from(resource)
+      .where(
+        or(
+          // Every row the library was seeded with has no submitter, so this is
+          // what keeps the hand-kept catalogue whole: those entries predate
+          // review and must never vanish from the shelf. A submission also
+          // loses its submitter when that account is deleted, which is why the
+          // declined verdict is excluded here: a listing the owner turned down
+          // must not come back just because its author left.
+          and(isNull(resource.submittedById), ne(resource.reviewStatus, 'declined')),
+          eq(resource.reviewStatus, 'approved'),
+          // The account that sent an entry still sees it while it waits, which
+          // is what lets its author follow it in the catalogue.
+          userId ? eq(resource.submittedById, userId) : undefined,
+        ),
+      )
+      .orderBy(asc(resource.rank), asc(resource.name)),
     userId
       ? db.select().from(userResource).where(eq(userResource.userId, userId))
       : Promise.resolve([]),
