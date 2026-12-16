@@ -3,10 +3,11 @@ import { Folder, Heart, MoreHorizontal, Pen, Plus, Search, Trash } from '@/compo
 import { Button } from '@/components/arc/button/button'
 import { EmptyState } from '@/components/arc/empty-state/empty-state'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/arc/popover/popover'
-import { categoryFromView, collectionById, collectionForCategory } from '@/catalog'
+import { categoryFromView, categoryView, collectionById, collectionForCategory } from '@/catalog'
 import type { Resource } from '@/catalog'
 import type { LibraryMoodboard } from '@/lib/library-types'
 import { ResourceGrid } from './resource-grid'
+import { ResourceGroups } from './resource-groups'
 import { ResourceSectionHeader } from './resource-section-header'
 
 type ResourceListProps = {
@@ -87,7 +88,14 @@ export function ResourceList({ heading, subheading, resources, view, moodboards,
         activeCategory={active}
         onCategoryChange={setActiveCategory}
       />
-      <ResourceGrid resources={visible} {...handlers} />
+      {collection && active === null
+        ? <ResourceGroups
+          resources={resources}
+          categoryOrder={categories}
+          onOpenCategory={category => onOpenShelf(categoryView(category))}
+          {...handlers}
+        />
+        : <ResourceGrid resources={visible} {...handlers} />}
     </section>
   }
 

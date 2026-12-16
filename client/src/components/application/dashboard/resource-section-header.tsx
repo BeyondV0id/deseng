@@ -44,7 +44,7 @@ export function ResourceSectionHeader({
   const tagged = categories.length > 1 && onCategoryChange !== undefined
   const tags = useScrollFade<HTMLDivElement>()
 
-  return <header className="resource-section-header">
+  return <header className="resource-section-header" data-has-breadcrumb={back ? '' : undefined}>
     {back && <Breadcrumb
       items={[
         { label: back.label, onClick: back.onClick },

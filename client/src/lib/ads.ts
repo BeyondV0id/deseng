@@ -51,19 +51,7 @@ export const adInventory: Record<AdSlotName, AdCreative | null> = {
 /** Four bookable carousel placements. Null reserves an open sponsor slot. */
 export const sidebarSponsorSlots: Array<AdCreative | null> = [null, null, null, null]
 
-/**
- * Selling a placement.
- *
- * Whatever takes the money (a UPI QR, a Razorpay or Stripe link, an invoice),
- * the page only needs one address to send the sponsor to. Point `paymentLink`
- * at it and every sponsor control books through it.
- *
- * While it is null the section offers the contact channel instead, so the place
- * is never a dead end. A payment link is public by design: it is the address a
- * buyer is sent to, and it holds no secret.
- */
-export const sponsorBooking: { paymentLink: string | null; enquiryHref: string } = {
-  paymentLink: null,
+export const sponsorBooking = {
   enquiryHref: 'https://github.com/BeyondV0id/deseng/issues',
 }
 

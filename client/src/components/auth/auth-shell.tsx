@@ -1,8 +1,8 @@
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { Button } from '@/components/arc/button/button'
+import { ExploreHeroGlow } from '@/components/application/dashboard/explore-hero-glow'
 import { BrandMark } from '@/components/brand/brand-mark'
-import cosmosArtwork from '@/bg/Found on Cosmos.jpg'
 import { ThemeSync } from '@/components/ui/theme-sync'
 import { api, type SocialProvider } from '@/lib/api'
 import { Elevated } from '@/lib/elevated'
@@ -82,9 +82,8 @@ function useWindowHeight() {
 
 /**
  * The frame every auth surface shares: the artwork, and the form in one rounded
- * window carrying the same weight as a dialog. The artwork is decoration, so it
- * is hidden from a screen reader and the window is the only thing that has to
- * work at phone width.
+ * window carrying the same weight as a dialog. The form takes the full window
+ * at phone width.
  *
  * The same window is drawn two ways. On its own route it *is* the page, so it
  * paints the ground and centres itself in the viewport. Opened from the top bar
@@ -114,8 +113,12 @@ export function AuthShell({ title, description, children, footer, overlay = fals
     <ThemeSync />
     <Elevated offset={4} className="auth-window" ref={windowRef} data-sized={sized ? 'true' : undefined}>
       {close}
-      <aside className="auth-visual" aria-hidden="true">
-        <img className="auth-visual-image" src={cosmosArtwork} alt="" />
+      <aside className="auth-visual">
+        <ExploreHeroGlow variant="auth" />
+        <div className="auth-visual-copy">
+          <p className="auth-visual-title">Your design library</p>
+          <p className="auth-visual-description">Discover design references and save your favourites to moodboards.</p>
+        </div>
       </aside>
       <div className="auth-panel" ref={panelRef}>
         <div className="auth-panel-body" ref={bodyRef}>

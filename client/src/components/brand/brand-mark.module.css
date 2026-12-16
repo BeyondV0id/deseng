@@ -1,21 +1,19 @@
-/* The 40px dither texture renders at 20px in both themes. */
 .mark {
   display: block;
   width: 28px;
   height: 28px;
   flex: none;
-  background: currentColor url('/brand/reference-dither-light.png') center / 20px 20px no-repeat;
+  background: black;
   mask: url('/brand/reference-mark.svg') center / 20px 20px no-repeat;
 }
 
-@media (forced-colors: none) {
-  :global(.dark) .mark {
-    filter: invert(1);
-  }
+:global(.dark) .mark {
+  background: white;
 }
 
 @media (forced-colors: active) {
-  .mark {
+  .mark,
+  :global(.dark) .mark {
     forced-color-adjust: none;
     background: CanvasText;
   }

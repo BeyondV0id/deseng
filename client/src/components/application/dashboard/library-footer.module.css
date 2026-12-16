@@ -66,6 +66,7 @@
   overflow: hidden;
   background: var(--background);
   color: var(--foreground);
+  font-family: var(--font-wordmark);
   font-size: clamp(56px, 15vw, 196px);
   font-weight: 500;
   letter-spacing: -.055em;

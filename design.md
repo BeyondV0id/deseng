@@ -99,9 +99,9 @@ centre, so derive the inner radius, never eyeball it:
 | --- | --- | --- |
 | App code | Solar via `@/components/icons` | 14, 15, 16, 17, 18, 20 |
 | Sidebar rows | Solar, via the barrel | **18** |
-| Inside Arc | `lucide-react`, `strokeWidth={1.75}` | Arc's own |
+| Inside Arc | Solar via `@/components/icons` | Arc's own |
 
-The boundary is strict: app files import from `@/components/icons` only. Add a
+All components import UI icons from `@/components/icons` only. Add a
 glyph to the barrel; never import `@solar-icons/react` in a component.
 
 ### 2.5 Elevation
@@ -435,12 +435,12 @@ them.
 
 **Rules**
 
-1. App code imports from `@/components/icons` only.
+1. All components import UI icons from `@/components/icons` only.
 2. Add the glyph to the barrel, never import `@solar-icons/react` in a component.
-3. `lucide-react` stays inside `src/components/arc/**` at `strokeWidth={1.75}`.
+3. Replace bundled UI glyphs with Solar equivalents when adding or updating Arc components.
 4. Sidebar rows: 18px. Toolbar and controls: 16px. Inline metadata: 14px.
 
-**Check:** no `lucide-react` import outside `src/components/arc`.
+**Check:** all UI glyphs come from the Solar barrel.
 
 ### 7.6 `deseng-copy`
 

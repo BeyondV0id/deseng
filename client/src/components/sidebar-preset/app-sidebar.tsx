@@ -99,7 +99,7 @@ export function AppSidebar({
         </div>
       </SidebarHeader>
 
-      <SidebarContent>
+      <SidebarContent viewportClassName="grid [&>div]:!grid">
         {NAV_SECTIONS.map((section) => (
           <SidebarGroup key={section.label} className="app-sidebar-group">
             <SidebarGroupLabel>{section.label}</SidebarGroupLabel>
@@ -171,11 +171,12 @@ export function AppSidebar({
             </SidebarMenuItem>
           </SidebarMenu>
         </SidebarGroup>
+        <div className="mt-auto px-3 pt-2">
+          <SidebarAd />
+        </div>
       </SidebarContent>
 
       <SidebarFooter className="app-sidebar-footer">
-        {/* The column's ad. It sits above the copyright, on the rows' width. */}
-        <SidebarAd />
         <div className="app-sidebar-footer-row">
           <span className="app-sidebar-copyright">© 2026</span>
           <Link to="/info" className="app-sidebar-info">Info</Link>

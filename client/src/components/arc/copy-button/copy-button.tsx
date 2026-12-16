@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { Warning, Copy } from "@/components/icons";
+import { Check, Copy, Warning } from "@/components/icons";
 import { motionTokens } from "../lib/motion-tokens";
 import { useCopyFeedback } from "../lib/use-copy-feedback";
 import styles from "./copy-button.module.css";
@@ -22,13 +22,6 @@ const ease = [...motionTokens.ease.standard] as [number, number, number, number]
 const show = { duration: .16, ease } as const;
 const hide = { duration: .1, ease } as const;
 const instant = { duration: 0 } as const;
-
-/** The success tick draws itself in one short stroke. */
-function DrawnCheck({ reduced }: { reduced: boolean }) {
-  return <svg width={16} height={16} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.75} strokeLinecap="round" strokeLinejoin="round">
-    <motion.path d="M4 12l5 5L20 6" initial={reduced ? false : { pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: .22, ease, delay: .04 }} />
-  </svg>;
-}
 
 export function CopyButton({ value, label = "Copy", className, iconOnly = false, variant = "outline", disabled, onCopied }: CopyButtonProps) {
   const { state, copy } = useCopyFeedback();
@@ -52,7 +45,7 @@ export function CopyButton({ value, label = "Copy", className, iconOnly = false,
         <motion.span key={state} className={styles.iconInner} data-state={state}
           initial={reduced ? { opacity: 0 } : { opacity: 0, scale: .85 }} animate={{ opacity: 1, scale: 1 }}
           exit={{ opacity: 0, transition: reduced ? instant : hide }} transition={reduced ? instant : show}>
-          {state === "copied" ? <DrawnCheck reduced={reduced} /> : state === "error" ? <Warning size={16} strokeWidth={1.75} /> : <Copy size={16} strokeWidth={1.75} />}
+          {state === "copied" ? <Check size={16} /> : state === "error" ? <Warning size={16} /> : <Copy size={16} />}
         </motion.span>
       </AnimatePresence>
     </span>

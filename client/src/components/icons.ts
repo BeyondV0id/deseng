@@ -67,8 +67,10 @@ export { ArrowRightUpIcon as ArrowUpRight } from '@solar-icons/react/outline/arr
 export { BookmarkIcon as Bookmark } from '@solar-icons/react/outline/bookmark'
 export { BoxIcon as Box } from '@solar-icons/react/outline/box'
 export { CheckCircleIcon as CheckCircle } from '@solar-icons/react/outline/check-circle'
+export { AltArrowLeftIcon as ChevronLeft } from '@solar-icons/react/outline/alt-arrow-left'
 export { AltArrowUpIcon as ChevronUp } from '@solar-icons/react/outline/alt-arrow-up'
 export { ChecklistMinimalisticIcon as CircleHalfDottedCheck } from '@solar-icons/react/outline/checklist-minimalistic'
+export { CloseCircleIcon as CloseCircle } from '@solar-icons/react/outline/close-circle'
 export { ContrastIcon as DarkLight } from '@solar-icons/react/outline/contrast'
 export { LeafIcon as Feather } from '@solar-icons/react/outline/leaf'
 export { FileIcon as File } from '@solar-icons/react/outline/file'
@@ -99,6 +101,7 @@ export { VolumeLoudIcon as VolumeUp } from '@solar-icons/react/outline/volume-lo
 export { DangerTriangleIcon as Warning } from '@solar-icons/react/outline/danger-triangle'
 export { WidgetIcon as Widget } from '@solar-icons/react/outline/widget'
 export { BookmarkIcon as BookmarkFilled } from '@solar-icons/react/bold/bookmark'
+export { HeartIcon as HeartFilled } from '@solar-icons/react/bold/heart'
 
 export {
   ArrowLeft,
@@ -117,6 +120,7 @@ export {
   Home,
   Image,
   Inbox,
+  Info,
   Link,
   List,
   Loader,
@@ -128,8 +132,10 @@ export {
   Notification,
   Paintbrush,
   Palette,
+  Pause,
   Pen,
   Pipette,
+  Play,
   Plus,
   Search,
   Settings,

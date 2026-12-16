@@ -1,48 +1,14 @@
+import { Link } from 'react-router-dom'
+import { SponsorPlacements } from '@/components/ads/sponsor-placements'
 import { AnimatedCounter } from '@/components/arc/animated-counter/animated-counter'
+import { ChevronRight } from '@/components/icons'
 import { categories, collections } from '@/catalog'
+import { pathForView, sponsorView } from '@/lib/view-path'
 import { LibraryFooter } from './library-footer'
 
 import styles from './info-content.module.css'
 
 export const infoDescription = 'Design resources, tools, and references, all in one place.'
-
-const faqItems = [
-  {
-    value: 'what-is-reference',
-    title: 'What is Reference?',
-    content: 'Reference is a small, hand-kept library of tools, references, and examples for making interfaces. It is for the moment when you know what you need to do, but do not know the name of the thing that can help. Open a card to go straight to the source.',
-  },
-  {
-    value: 'how-to-use',
-    title: 'How do I use it?',
-    content: 'Search by name, tag, or purpose when you have a specific job in mind. You can also browse a shelf and open cards one by one. When you find something worth keeping, save it to your favourites or file it in a moodboard.',
-  },
-  {
-    value: 'need-an-account',
-    title: 'Do I need an account?',
-    content: 'No. You can browse every shelf, search the catalogue, and open any source without signing in. An account is only needed for favourites, moodboards, and submitting a resource.',
-  },
-  {
-    value: 'how-entries-are-chosen',
-    title: 'How are entries chosen?',
-    content: 'Every link is looked at before it is added. We keep things that are useful, clear, or unusually good at solving a particular problem. Paid placements are labelled and kept separate from the catalogue order.',
-  },
-  {
-    value: 'saving-and-order',
-    title: 'Does saving change the order?',
-    content: 'No. Each entry has a fixed position when it enters the catalogue. Saving, filing, and searching do not move the grid, so the same resource stays in the same place when you come back.',
-  },
-  {
-    value: 'how-tags-work',
-    title: 'How do tags work?',
-    content: 'Tags describe the job a resource helps with, such as fonts, image tools, or hosting. They are meant to help you find something by purpose instead of needing to know its name first.',
-  },
-  {
-    value: 'submit-a-resource',
-    title: 'How do I submit a resource?',
-    content: 'Sign in and choose Submit a resource from the top bar. Add the link, name, description, and tag that best explain what it does. We review every submission before it can appear in the shared catalogue, and a submission is not guaranteed to be accepted.',
-  },
-]
 
 /**
  * The library's own page, drawn inside the shell's content column.
@@ -89,16 +55,13 @@ export function InfoContent({ total }: { total: number }) {
         </div>
       </section>
 
-      <section className={styles.faq} aria-labelledby="faq-title">
-        <h2 id="faq-title">Questions</h2>
-        <div className={styles.questions}>
-          {faqItems.map(item => (
-            <article key={item.value} className={styles.question}>
-              <h3>{item.title}</h3>
-              <p>{item.content}</p>
-            </article>
-          ))}
-        </div>
+      <section className={styles.placementsSection} aria-labelledby="placements-title">
+        <h2 id="placements-title">Two places to be found</h2>
+        <p className={styles.placementsNote}>Silver includes a sidebar card. Gold adds a card in Featured Tools. Both plans have a one-time fee.</p>
+        <SponsorPlacements />
+        <Link className={`${styles.sponsorLink} app-action-primary`} to={pathForView(sponsorView)}>
+          Become a sponsor <ChevronRight size={16} aria-hidden="true" />
+        </Link>
       </section>
 
     </div>

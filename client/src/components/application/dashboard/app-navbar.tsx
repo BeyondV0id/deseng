@@ -142,7 +142,7 @@ export function AppNavbar({
         {selected === 'Favorites' ? <BookmarkFilled size={18} /> : <Bookmark size={18} />}
       </Button>
       <Button
-        variant="secondary"
+        variant="primary"
         size="sm"
         className="app-navbar-submit"
         aria-label="Submit a resource"

@@ -36,7 +36,7 @@ function siteOrigin(value: string | undefined): string | undefined {
 const publicPages = new Map([
   ...collections.map(({ id, description }) => [`/${id.toLowerCase()}`, { name: id, description }] as const),
   ['/info', { name: 'Info', description: 'Design resources, tools, and references, all in one place.' }],
-  ['/sponsor', { name: 'Sponsor', description: 'Sponsor the library. Two labelled placements, one month each, kept apart from the catalogue order.' }],
+  ['/sponsor', { name: 'Sponsor', description: 'Sponsor Reference with a one-time booking for the sidebar or both the sidebar and Featured Tools.' }],
   ['/privacy', { name: 'Privacy', description: 'What Reference stores, why it is needed, and the choices you have.' }],
   ['/terms', { name: 'Terms', description: 'The basic rules for browsing, saving, and contributing to Reference.' }],
   ['/licence', { name: 'Licence', description: 'How the Reference site and the linked resources may be used.' }],
@@ -96,7 +96,7 @@ function publicMetadata(origin: string | undefined): Plugin {
       if (origin) {
         tags.push(
           { tag: 'meta', attrs: { property: 'og:image', content: origin + socialImage } },
-          { tag: 'meta', attrs: { name: 'twitter:image:alt', content: 'Reference wordmark and dithered logo.' } },
+          { tag: 'meta', attrs: { name: 'twitter:image:alt', content: 'Reference wordmark and logo.' } },
         )
       }
       const requestPath = context.originalUrl?.split('?')[0] ?? '/'

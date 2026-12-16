@@ -4,7 +4,7 @@ import { createContext, useCallback, useContext, useEffect, useLayoutEffect, use
 import type { FocusEvent, KeyboardEvent, MouseEvent, PointerEvent as ReactPointerEvent, ReactNode } from "react";
 import { AnimatePresence, animate, motion, useIsPresent, useMotionValue, usePresence, useReducedMotion, useTransform } from "motion/react";
 import type { HTMLMotionProps, MotionProps, TargetAndTransition, Transition } from "motion/react";
-import { CircleCheck, CircleX, Info, TriangleAlert, X } from "lucide-react";
+import { CheckCircle, CloseCircle, Info, Warning, X } from "@/components/icons";
 import { motionTokens } from "../lib/motion-tokens";
 import styles from "./toast-stack.module.css";
 
@@ -78,7 +78,7 @@ const BORDER = 2;
 const SWIPE_FADE = 280;
 const EMPTY: ToastRecord[] = [];
 const typeLabels: Record<ToastType, string> = { success: "Success", info: "Info", warning: "Warning", error: "Error", loading: "In progress" };
-const icons = { success: CircleCheck, info: Info, warning: TriangleAlert, error: CircleX };
+const icons = { success: CheckCircle, info: Info, warning: Warning, error: CloseCircle };
 
 const standard = [...motionTokens.ease.standard] as [number, number, number, number];
 const enterEase = [...motionTokens.ease.enter] as [number, number, number, number];
@@ -369,7 +369,7 @@ function ToastItem({ toast, target, expanded, front, hidden, paused, reduce, sto
         {/* A new type morphs its icon in place: the old glyph shrinks into a blur while the new one grows out of it. */}
         <span className={styles.icon} data-type={toast.type} aria-hidden="true">
           <AnimatePresence mode="popLayout" initial={false}>
-            <Swap key={toast.type} className={styles.glyph} {...(reduce ? fadeOnly : iconSwap)}>{Icon ? <Icon width={18} height={18} strokeWidth={1.75} /> : <span className={styles.spinner} />}</Swap>
+            <Swap key={toast.type} className={styles.glyph} {...(reduce ? fadeOnly : iconSwap)}>{Icon ? <Icon size={18} /> : <span className={styles.spinner} />}</Swap>
           </AnimatePresence>
         </span>
         <div className={styles.copy}>
@@ -384,7 +384,7 @@ function ToastItem({ toast, target, expanded, front, hidden, paused, reduce, sto
           </motion.div> : null}
         </AnimatePresence>
         <button ref={closeRef} type="button" className={styles.close} aria-label="Dismiss notification" onClick={() => store.dismiss(id)}>
-          <X width={16} height={16} strokeWidth={1.75} aria-hidden="true" />
+          <X size={16} aria-hidden="true" />
         </button>
       </motion.div>
     </motion.div>

@@ -13,10 +13,16 @@ function FeaturedPreview({ creative }: { creative: AdCreative | null }) {
         : <span className={styles.featuredPlus} aria-hidden="true"><Plus size={20} /></span>}
     </div>
     <div className={styles.featuredToolCaption}>
-      <span className={styles.featuredToolName}>{creative?.name ?? 'Your tool here'}</span>
-      <span className={styles.featuredToolNote}>{creative?.tagline ?? 'Featured placement'}</span>
+      <span className={styles.featuredToolName}>{creative?.name ?? 'Your product here'}</span>
+      <span className={styles.featuredToolNote}>{creative?.tagline ?? 'Open slot'}</span>
     </div>
   </>
+}
+
+export function FeaturedToolExample() {
+  return <div className={styles.featuredTool} inert>
+    <FeaturedPreview creative={null} />
+  </div>
 }
 
 export function FeaturedTools() {

@@ -14,6 +14,7 @@
 }
 
 :root {
+  --font-wordmark: var(--font-heading);
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;
@@ -339,6 +340,7 @@ html {
   gap: 9px;
   margin: 0;
   color: #151515;
+  font-family: var(--font-wordmark);
   font-size: 15px;
   font-weight: 500;
   letter-spacing: -0.35px;
@@ -350,7 +352,7 @@ html {
    on the column's bottom edge instead of floating above a strip of empty
    column. The row's own 28px height already keeps the text off the edge. */
 .app-sidebar-footer {
-  padding: 8px 12px 4px;
+  padding: 0 12px 4px;
   border: 0;
 }
 
@@ -1701,6 +1703,19 @@ h2 {
   text-align: left;
 }
 
+.resource-section-header[data-has-breadcrumb] {
+  gap: var(--space-3);
+  margin-bottom: var(--space-6);
+}
+
+.resource-section-header[data-has-breadcrumb] h1 {
+  margin-bottom: var(--space-2);
+}
+
+.resource-section-header[data-has-breadcrumb] .page-description {
+  margin-top: 0;
+}
+
 /* The way up from a tag page: one arrow on the title's own left edge, so the
    column reads as one page rather than a new level of chrome. The label lives
    on the control's name, not on the page. */
@@ -1727,13 +1742,6 @@ h2 {
   --tag-resting-bottom: #fafafb;
   --tag-resting-foreground: #5d5d66;
   --tag-shadow: 0 2px 4px rgb(0 0 0 / 10%), inset 0 1px 0 rgb(255 255 255 / 70%);
-  --tag-selected-top: #3e8afe;
-  --tag-selected-middle: #0961ec;
-  --tag-selected-bottom: #0155dc;
-  --tag-selected-shadow:
-    0 2px 4px rgb(1 41 125 / 26%),
-    inset 0 1px 0 rgb(255 255 255 / 22%),
-    inset 0 -1px 0 rgb(0 32 100 / 28%);
   display: flex;
   flex: 0 0 auto;
   align-self: stretch;
@@ -1769,15 +1777,10 @@ h2 {
 }
 
 .resource-tags .resource-tag[aria-pressed="true"]:not(:disabled) {
-  --action-quiet-label: #fafafa;
-  --focus-outline: var(--action-quiet-label);
-  background: linear-gradient(
-    180deg,
-    var(--tag-selected-top),
-    var(--tag-selected-middle) 68%,
-    var(--tag-selected-bottom)
-  );
-  box-shadow: var(--tag-selected-shadow);
+  --action-quiet-label: var(--pill-label);
+  --focus-outline: var(--pill-label);
+  background: var(--pill-gradient);
+  box-shadow: var(--pill-shadow);
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -1786,12 +1789,14 @@ h2 {
   }
 
   .resource-tags .resource-tag[aria-pressed="true"]:hover:not(:disabled) {
-    --tag-selected-top: color-mix(in srgb, #3e8afe 94%, white);
+    background: var(--pill-gradient-hover);
+    box-shadow: var(--pill-shadow-hover);
   }
 }
 
 .resource-tags .resource-tag[aria-pressed="true"]:active:not(:disabled) {
-  --tag-selected-top: #2475f5;
+  background: var(--pill-press);
+  box-shadow: var(--pill-shadow);
 }
 
 @media (pointer: coarse) {
@@ -1895,18 +1900,22 @@ h2 {
   content: none;
 }
 
-/* Sidebar rhythm. The label is the app's body step, not the display step: at
-   14px the row reads as navigation, and the 34px height keeps a 14px label
-   from touching the fill above and below it. Glyphs stay 18px and sit 10px
-   from the label, so the pair read as one shape. Rows keep their 8px inset off
-   the column edge. Groups carry no vertical padding, so the column's 20px
-   row-gap is the whole space between them; the 8px block padding here is only
-   the breathing room at the top and foot of the list. */
+/* Keep desktop navigation compact so the moodboard rows fit above the
+   sponsor carousel on shorter screens. */
 [data-sidebar="sidebar"] [data-sidebar="menu-button"] {
   height: 34px;
   column-gap: 10px;
-  font-size: 14px;
   letter-spacing: -.01em;
+}
+
+.app-sidebar [data-sidebar="menu-button"] {
+  font-size: var(--fs-body);
+}
+
+@media (pointer: fine) {
+  .app-sidebar [data-sidebar="menu-button"] {
+    height: 30px;
+  }
 }
 
 [data-sidebar="sidebar"] [data-sidebar="menu"] {
@@ -1949,7 +1958,6 @@ h2 {
    slot, and the word keeps one weight above the moodboards it introduces. */
 .app-sidebar-heading {
   color: var(--foreground);
-  font-size: 14px;
   font-weight: 500;
   letter-spacing: -.01em;
 }
@@ -1991,8 +1999,9 @@ h2 {
   margin-left: auto;
 }
 
-/* The visible faces sit inside a larger hit area to keep the bar aligned. */
-.app-navbar-actions :is(.app-navbar-signin, .app-navbar-submit),
+/* The visible faces sit inside a larger hit area to keep the bar aligned. The
+   Submit pill is filled, so it draws itself rather than a face behind it. */
+.app-navbar-actions .app-navbar-signin,
 .app-menu-trigger {
   --navbar-control-face: var(--action-quiet-top);
   --navbar-control-edge: var(--action-quiet-ring);
@@ -2036,10 +2045,14 @@ h2 {
 }
 
 .app-navbar-actions .app-navbar-submit {
-  border-radius: var(--radius-control);
+  height: 40px;
+  min-height: 40px;
+  padding-inline: 16px;
+  border-radius: var(--radius-pill);
+  font-size: var(--fs-body);
 }
 
-.app-navbar-actions :is(.app-navbar-signin, .app-navbar-submit)::before,
+.app-navbar-actions .app-navbar-signin::before,
 .app-menu-trigger::before {
   content: "";
   position: absolute;
@@ -2060,12 +2073,8 @@ h2 {
   inset-inline: calc((100% - var(--navbar-control-size)) / 2);
 }
 
-.app-navbar-actions .app-navbar-submit::before {
-  box-shadow: inset 0 1px 0 var(--action-edge-highlight), var(--button-shadow);
-}
-
 @media (hover: hover) and (pointer: fine) {
-  .app-navbar-actions :is(.app-navbar-signin, .app-navbar-submit):hover:not(:disabled),
+  .app-navbar-actions .app-navbar-signin:hover:not(:disabled),
   .app-menu-trigger:hover {
     --navbar-control-face: var(--hover);
     background: transparent;
@@ -2083,7 +2092,7 @@ h2 {
   }
 }
 
-.app-navbar-actions :is(.app-navbar-signin, .app-navbar-submit):active:not(:disabled),
+.app-navbar-actions .app-navbar-signin:active:not(:disabled),
 .app-menu-trigger:active {
   --navbar-control-face: var(--selected);
   background: transparent;
@@ -3401,58 +3410,42 @@ html.transitioning *::after {
   padding-block-start: 0;
 }
 
-/* -- The grid -------------------------------------------------------------
-   Every card is the same size, so the shelf reads as an even grid and the
-   order runs left to right, row by row. The card carries a fixed 3:2 preview
-   and a caption with one title line and two description lines, so no card is taller than its
-   neighbour and the popularity order never leaves a ragged edge. */
+/* Resource previews share a 3:2 frame and a single caption line. */
 .resource-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 18px;
+  gap: 20px;
 }
 
 .resource-card {
+  --resource-preview-radius: calc(var(--radius-control) / 2);
   margin: 0;
+  min-width: 0;
 }
 
-.resource-card.ui-card,
-.dark .resource-card.ui-card {
+.resource-card.ui-card {
   border: 0;
   border-radius: 0;
   background: transparent;
   box-shadow: none;
 }
 
-.resource-card:hover,
-.dark .resource-card:hover {
-  border-color: transparent;
-}
-
-/* The picture is the card. No inset frame, no hairline, just a soft corner. */
 .resource-visual-link {
   padding: 0;
-  border-radius: 12px;
+  border-radius: var(--resource-preview-radius);
 }
 
 .resource-og-image,
 .resource-preview {
   width: 100%;
   height: auto;
+  min-height: 0;
   aspect-ratio: 3 / 2;
-  border-radius: 12px;
+  border-radius: var(--resource-preview-radius);
   background: var(--surface-muted);
   object-fit: cover;
 }
 
-.resource-preview {
-  height: auto;
-}
-
-/* The caption sits under the picture, quiet until you point at it. It is a
-   link to the site, so it carries no underline and no link colour. The row
-   holds the filing action at the name's right; the action keeps its column
-   whether or not it is showing, so a card never reflows under the pointer. */
 .resource-card-caption {
   --resource-action-size: 28px;
   --resource-mark-size: 22px;
@@ -3620,6 +3613,10 @@ html.transitioning *::after {
   .resource-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+
+  .resource-group > .resource-grid > :nth-child(n + 7) {
+    display: none;
+  }
 }
 
 @media (max-width: 760px) {
@@ -3670,6 +3667,11 @@ html.transitioning *::after {
 @media (max-width: 560px) {
   .resource-grid {
     grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+
+  .resource-group > .resource-grid > :nth-child(n + 4) {
+    display: none;
   }
 
   .resource-section-title {
@@ -3685,11 +3687,6 @@ html.transitioning *::after {
   }
 }
 
-/* -- The rails -------------------------------------------------------------
-   The landing page is a stack of bands, one per category. Each band names its
-   tag on the line above the track and ends in `See more`, the only way out of
-   the row and into the tag page holding all of it. The track is a row of
-   cards, not a grid, so a card keeps its size and the band never wraps. */
 .resource-rows {
   display: flex;
   flex-direction: column;
@@ -3697,13 +3694,14 @@ html.transitioning *::after {
 }
 
 .latest-additions {
+  container-type: inline-size;
   min-width: 0;
   margin-bottom: 36px;
 }
 
 /* A phone reads the stack one band at a time, so the same gap that separates
    two bands on a desktop would read as a hole between them here. The bands come
-   closer together than the blocks above them (`New Additions`, the paid band),
+   closer together than the blocks above them (Recently Added, the paid band),
    because a band already carries its own header line. */
 @media (max-width: 760px) {
   .resource-rows {
@@ -3733,6 +3731,7 @@ html.transitioning *::after {
 
 .latest-additions-header {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
@@ -3754,21 +3753,61 @@ html.transitioning *::after {
   padding: 0;
 }
 
+.latest-additions-more {
+  min-height: 44px;
+}
+
+.latest-additions-load {
+  min-height: 44px;
+  margin-top: 16px;
+}
+
 .latest-grid {
+  --latest-columns: 1;
+  --latest-gap: 12px;
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  column-gap: 24px;
-  row-gap: 12px;
+  gap: 8px var(--latest-gap);
+}
+
+.latest-grid:not([data-expanded]) {
+  grid-template-rows: repeat(3, auto);
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - (var(--latest-columns) - 1) * var(--latest-gap)) / var(--latest-columns));
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scrollbar-width: none;
+  scroll-snap-type: inline mandatory;
+}
+
+.latest-grid[data-expanded] {
+  grid-template-columns: repeat(var(--latest-columns), minmax(0, 1fr));
+}
+
+@container (min-width: 440px) {
+  .latest-grid { --latest-columns: 2; }
+}
+
+@container (min-width: 640px) {
+  .latest-grid { --latest-columns: 3; }
+}
+
+@container (min-width: 880px) {
+  .latest-grid { --latest-columns: 4; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .latest-grid { scroll-behavior: smooth; }
 }
 
 .latest-row {
   display: flex;
   min-width: 0;
-  min-height: 72px;
+  min-height: 64px;
   align-items: center;
-  gap: 14px;
-  padding: 8px;
+  gap: 12px;
+  padding: 8px 4px;
   border-radius: var(--radius-control);
+  scroll-snap-align: start;
   color: var(--text-primary);
   text-decoration: none;
   transition:
@@ -3778,25 +3817,7 @@ html.transitioning *::after {
 }
 
 .latest-mark {
-  display: grid;
-  flex: none;
-  width: 56px;
-  height: 56px;
-  place-items: center;
-  overflow: hidden;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-control);
-  background: var(--surface-muted);
-  color: var(--text-primary);
-  font-size: var(--text-lg);
-  font-weight: 500;
-}
-
-.latest-mark img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+  --radius-pill: var(--radius-control);
 }
 
 .latest-copy {
@@ -3840,72 +3861,37 @@ html.transitioning *::after {
   transform: scale(.98);
 }
 
-@media (max-width: 560px) {
-  .latest-grid {
-    grid-template-columns: minmax(0, 1fr);
-    row-gap: 8px;
-  }
-}
-
-.resource-rail {
-  min-width: 0;
-}
-
-.rail-header {
+.resource-group-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  min-height: 32px;
-  margin: 0 0 10px;
+  min-height: 44px;
+  margin: 0 0 12px;
 }
 
-.rail-title {
+.resource-group-title {
   margin: 0;
   color: var(--text-primary);
-  font-size: 15px;
+  font-size: var(--text-lg);
   font-weight: 500;
   letter-spacing: -.015em;
   line-height: 1.3;
 }
 
-.rail-see-more {
-  --control-height-sm: 32px;
+.resource-group-more {
+  --control-height-sm: 44px;
   --radius-control: var(--radius-pill);
-  font-size: var(--fs-body);
+  flex-shrink: 0;
+  white-space: nowrap;
 }
 
-.rail-see-more svg {
-  color: var(--hero-icon);
-  transition: transform var(--duration-fast) var(--ease-standard);
+.resource-group-header .resource-group-more:is(:hover, :active) {
+  background: var(--hover);
+  color: var(--hover-foreground);
 }
 
-@media (hover: hover) and (pointer: fine) {
-  .rail-see-more:hover:not(:disabled) svg {
-    transform: translate(2px, -2px);
-  }
-}
-
-@media (pointer: coarse) {
-  .rail-see-more {
-    --control-height-sm: 44px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .rail-see-more svg {
-    transition: none;
-  }
-
-  .rail-see-more:hover:not(:disabled) svg {
-    transform: none;
-  }
-}
-
-/* The row itself. A hidden scrollbar keeps the shelf from growing a second
-   baseline; a trackpad, a finger and a keyboard are the ways along it, and its
-   one button, `See more`, opens the tag page holding the rest.
-   Snap points stop a swipe halfway through a card. */
+/* The featured tools strip scrolls independently of the catalogue grids. */
 .rail-track {
   display: flex;
   gap: 18px;
@@ -3967,19 +3953,12 @@ html.transitioning *::after {
   .rail-track > * {
     flex-basis: clamp(220px, 64vw, 260px);
   }
-
-  /* Keep the text action easy to tap on a phone. */
-  .rail-see-more {
-    width: auto;
-    min-height: 44px;
-  }
 }
 
 /* ------------------------------------------------------------------ auth --
    A sign-in is a window, not a page. The artwork keeps one half of it and the
    form the other, both inside the same elevated panel, so the pair reads as one
-   object resting on the page ground. The artwork is decoration and never
-   carries a control; the form column is the only part that has to work at
+   object resting on the page ground. The form takes the full window at
    phone width. */
 
 .auth-page {
@@ -4022,22 +4001,37 @@ html.transitioning *::after {
   transition: height var(--duration-standard) var(--ease-standard);
 }
 
-/* The artwork pane is flush: it fills its half of the window to every edge, and
-   the window's own radius and clipping give it its corners. */
+/* Keep the glow behind the copy and clip it to the auth window. */
 .auth-visual {
+  --explore-hero-background: var(--background);
   position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: end;
   min-width: 0;
   overflow: hidden;
-  /* The image's own field, so the pane never flashes a different blue while the
-     artwork decodes. */
-  background: #1432c6;
+  background: var(--explore-hero-background);
 }
 
-.auth-visual-image {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+.auth-visual-copy {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-6);
+  background: var(--explore-hero-background);
+}
+
+.auth-visual-title {
+  color: var(--text-primary);
+  font-size: var(--text-xl);
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.auth-visual-description {
+  max-width: 30ch;
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+  line-height: 1.5;
 }
 
 /* The form column: the wordmark at its head, then the form, centred in what is
@@ -4088,6 +4082,7 @@ html.transitioning *::after {
    under the pointer. The card beneath this is the only thing that responds. */
 
 .auth-brand-name {
+  font-family: var(--font-wordmark);
   font-size: 14px;
   font-weight: 500;
   letter-spacing: -0.01em;
@@ -4218,56 +4213,9 @@ html.transitioning *::after {
   justify-content: center;
 }
 
-/* The email action uses the pill surface from Designeer's sign-in window. */
+/* The email action is the app's primary pill, one step taller for the window. */
 .auth-form .auth-submit {
-  isolation: isolate;
   min-height: 44px;
-  border-radius: var(--radius-pill);
-  background: transparent;
-  color: #fff;
-  box-shadow: none;
-}
-
-.auth-form .auth-submit::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  border: 1px solid transparent;
-  border-radius: inherit;
-  background:
-    linear-gradient(rgb(255 255 255 / 14%), transparent 45%) padding-box,
-    linear-gradient(#1f78ff, #0058e6) padding-box,
-    linear-gradient(#6aa8ff, #3577df, #0045c0) border-box;
-  box-shadow:
-    inset 0 -3px 6px -3px rgb(0 34 107 / 18%),
-    0 1px 1px rgb(0 0 0 / 25%),
-    0 2px 4px rgb(0 0 0 / 38%),
-    0 8px 20px -8px rgb(31 120 255 / 30%);
-  transition: background var(--duration-fast) var(--ease-standard), box-shadow var(--duration-fast) var(--ease-standard);
-  pointer-events: none;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .auth-form .auth-submit:hover:not(:disabled) {
-    background: transparent;
-    color: #fff;
-    box-shadow: none;
-  }
-
-  .auth-form .auth-submit:hover:not(:disabled)::before {
-    background:
-      linear-gradient(rgb(255 255 255 / 14%), transparent 45%) padding-box,
-      linear-gradient(#287dff, #0a5fe7) padding-box,
-      linear-gradient(#6aa8ff, #3577df, #0045c0) border-box;
-    box-shadow: inset 0 1px 2px rgb(250 250 250 / 4%), 0 2px 5px rgb(0 0 0 / 38%);
-  }
-}
-
-.auth-form .auth-submit:active:not(:disabled) { background: transparent; }
-
-@media (prefers-reduced-motion: reduce) {
-  .auth-form .auth-submit::before { transition: none; }
 }
 
 /* An error is a line that opens under the field it is about. It grows from
@@ -4516,13 +4464,7 @@ html.transitioning *::after {
   to { transform: rotate(360deg); }
 }
 
-/* -- The catalogue skeleton ------------------------------------------------
-   The loading page is the loaded page with the words left out. It wears the
-   same header, the same band and the same card, so every measurement here is
-   borrowed rather than guessed: `resource-rail` gives the band its gap,
-   `rail-track` gives the card its width, `resource-preview` gives the picture
-   its 3:2 box and `resource-card-caption` keeps its title and description. The page does
-   not move when the catalogue arrives, it only fills in. */
+/* -- The catalogue skeleton ------------------------------------------------ */
 /* The count's line is a skeleton too, so the page has one kind of placeholder
    and no second line of copy to unlearn. It keeps the loaded line's box: the
    paragraph's own type sets the height, and the bar is shorter than that, so
@@ -4541,14 +4483,6 @@ html.transitioning *::after {
   background: var(--surface-muted);
 }
 
-/* The band's header is as tall as the one control it holds, `See more`. The
-   skeleton has no button to hold, so it reserves the control's own height from
-   the token Arc sizes it with, and the 44px lane the band gives it on a
-   phone. */
-.catalog-skeleton-rail .rail-header {
-  min-height: var(--control-height-sm);
-}
-
 .catalog-skeleton-title {
   width: 132px;
   height: 14px;
@@ -4556,15 +4490,6 @@ html.transitioning *::after {
   background: var(--surface-muted);
 }
 
-/* The row is a preview of the band, not a second place to scroll. */
-.catalog-skeleton-track {
-  overflow: hidden;
-}
-
-/* The picture borrows the real `.resource-preview` box: 3:2, and on a phone
-   the taller fallback mark. A band is as tall as its tallest card, and that
-   card is the fallback, so taking the same box keeps the band's own height
-   and the bands below it in place. */
 .catalog-skeleton-preview {
   display: block;
 }
@@ -4574,26 +4499,9 @@ html.transitioning *::after {
    step more specific than `.resource-card .resource-name`. */
 .resource-card .resource-name.catalog-skeleton-name {
   width: 72%;
+  height: 1em;
   border-radius: var(--radius-control);
   background: var(--surface-muted);
-}
-
-.catalog-skeleton-description > span {
-  display: block;
-  height: .7em;
-  margin-block: .375em;
-  border-radius: var(--radius-control);
-  background: var(--surface-muted);
-}
-
-.catalog-skeleton-description > span:last-child {
-  width: 85%;
-}
-
-@media (max-width: 760px) {
-  .catalog-skeleton-rail .rail-header {
-    min-height: 44px;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -4670,15 +4578,34 @@ html.transitioning *::after {
   --hero-icon: var(--hero-steel);
   --hero-icon-active: var(--hero-navy);
 
-  --action-fill: var(--hero-navy);
-  --action-fill-hover: color-mix(in srgb, var(--action-fill) 81%, var(--hero-steel));
-  --action-fill-press: color-mix(in srgb, var(--action-fill) 85%, black);
-  --action-fill-disabled: color-mix(in srgb, var(--action-fill) 73%, var(--hero-steel));
-  --action-label: var(--discovery-art-foreground);
+  /* One filled action for the whole app: the blue pill the shelf filters
+     already use. The gradient, ring and shadow live here once, so a primary
+     button, a selected tag and the sign-in submit cannot drift apart. */
+  --pill-top: #3e8afe;
+  --pill-middle: #0961ec;
+  --pill-bottom: #0155dc;
+  --pill-gradient: linear-gradient(180deg, var(--pill-top), var(--pill-middle) 68%, var(--pill-bottom));
+  --pill-gradient-hover: linear-gradient(180deg, #4a93ff, #1870f0 68%, #0a63ea);
+  --pill-press: #2475f5;
+  --pill-label: #fafafa;
+  --pill-shadow:
+    0 2px 4px rgb(1 41 125 / 26%),
+    inset 0 1px 0 rgb(255 255 255 / 22%),
+    inset 0 -1px 0 rgb(0 32 100 / 28%);
+  --pill-shadow-hover:
+    0 2px 5px rgb(1 41 125 / 30%),
+    inset 0 1px 0 rgb(255 255 255 / 24%),
+    inset 0 -1px 0 rgb(0 32 100 / 30%);
+
+  --action-fill: var(--pill-middle);
+  --action-fill-hover: #1870f0;
+  --action-fill-press: var(--pill-press);
+  --action-fill-disabled: color-mix(in srgb, var(--pill-middle) 65%, var(--hero-steel));
+  --action-label: var(--pill-label);
   --action-edge-highlight: color-mix(in srgb, var(--action-label) 68%, transparent);
   --action-inner-stroke: color-mix(in srgb, var(--action-label) 20%, transparent);
   --action-inner-glow: transparent;
-  --action-drop: color-mix(in srgb, var(--hero-navy) 12%, transparent);
+  --action-drop: color-mix(in srgb, var(--pill-middle) 22%, transparent);
 
   --action-quiet-top: var(--surface);
   --action-quiet-bottom: var(--surface-muted);
@@ -4693,10 +4620,37 @@ html.transitioning *::after {
 
 :root.dark {
   --hero-icon: color-mix(in srgb, var(--hero-steel) 30%, var(--hero-stone));
-  --hero-icon-active: var(--hero-ember);
-  --action-fill: color-mix(in srgb, var(--hero-steel) 79%, var(--hero-navy));
+  /* The sidebar's lit glyph stays neutral: the warm ember belongs to the
+     Explore artwork, not to navigation. */
+  --hero-icon-active: var(--foreground);
   --action-edge-highlight: color-mix(in srgb, var(--action-label) 14%, transparent);
   --action-quiet-top: var(--selected);
+}
+
+/* Arc's filled tier takes the shelf filter's pill finish, so a navbar submit,
+   an empty-state action and the submit form are one object at every size. */
+button[class*="_button_"][class*="_primary_"] {
+  --radius-control: var(--radius-pill);
+  border-color: transparent;
+  background: var(--pill-gradient);
+  box-shadow: var(--pill-shadow);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  button[class*="_button_"][class*="_primary_"]:hover:not(:disabled) {
+    background: var(--pill-gradient-hover);
+    box-shadow: var(--pill-shadow-hover);
+  }
+}
+
+button[class*="_button_"][class*="_primary_"]:active:not(:disabled) {
+  background: var(--pill-press);
+  box-shadow: var(--pill-shadow);
+}
+
+button[class*="_button_"][class*="_primary_"]:disabled {
+  background: var(--action-fill-disabled);
+  box-shadow: none;
 }
 
 /* Sponsor links retain anchor semantics and the same surface as Arc actions. */
@@ -4720,9 +4674,10 @@ html.transitioning *::after {
 }
 
 .app-action-primary {
-  border-color: var(--action-fill);
-  background: var(--action-fill);
-  color: var(--action-label);
+  border-color: transparent;
+  background: var(--pill-gradient);
+  color: var(--pill-label);
+  box-shadow: var(--pill-shadow);
 }
 
 .app-action-secondary {
@@ -4733,7 +4688,8 @@ html.transitioning *::after {
 
 @media (hover: hover) and (pointer: fine) {
   .app-action-primary:hover {
-    background: var(--action-fill-hover);
+    background: var(--pill-gradient-hover);
+    box-shadow: var(--pill-shadow-hover);
   }
 
   .app-action-secondary:hover {
@@ -4743,7 +4699,8 @@ html.transitioning *::after {
 }
 
 .app-action-primary:active {
-  background: var(--action-fill-press);
+  background: var(--pill-press);
+  box-shadow: var(--pill-shadow);
   transform: scale(.98);
 }
 

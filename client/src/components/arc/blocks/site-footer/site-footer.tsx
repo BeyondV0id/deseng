@@ -3,7 +3,7 @@
 import { forwardRef, useId, useLayoutEffect, useRef, useState } from "react";
 import type { FormEvent, ReactNode } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { ArrowUpRight, Check } from "lucide-react";
+import { ArrowUpRight, Check } from "@/components/icons";
 import { Button } from "../../button/button";
 import SegmentedControl from "../../segmented-control/segmented-control";
 import { motionTokens } from "../../lib/motion-tokens";
@@ -67,7 +67,7 @@ const exampleSocials: SiteFooterLink[] = [{ label: "X", external: true }, { labe
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 function FooterLink({ link, onNavigate, className }: { link: SiteFooterLink; onNavigate?: (link: SiteFooterLink) => void; className?: string }) {
-  const content = <>{link.label}{link.external && <ArrowUpRight className={styles.external} size={13} strokeWidth={2} aria-hidden="true" />}</>;
+  const content = <>{link.label}{link.external && <ArrowUpRight className={styles.external} size={13} aria-hidden="true" />}</>;
   const onClick = () => onNavigate?.(link);
   if (link.href) return <a className={className ?? styles.link} href={link.href} onClick={onClick} {...(link.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}>{content}</a>;
   return <button type="button" className={className ?? styles.link} onClick={onClick}>{content}</button>;
@@ -131,7 +131,7 @@ function Newsletter({ title, description, placeholder = "you@example.com", onSub
         onBlur={() => { if (email) { setTouched(true); setError(validate(email)); } }}
       />
       <Button type="submit" size="sm" variant="primary" loading={state === "loading"} className={styles.newsletterButton} aria-disabled={state === "done" || undefined}>
-        {state === "done" ? <><Check size={15} strokeWidth={2.25} aria-hidden="true" />Subscribed</> : "Subscribe"}
+        {state === "done" ? <><Check size={15} aria-hidden="true" />Subscribed</> : "Subscribe"}
       </Button>
     </div>
     <div className={styles.messageSlot} id={`${id}-message`} aria-live="polite">

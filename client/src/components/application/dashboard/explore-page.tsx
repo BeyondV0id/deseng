@@ -1,12 +1,11 @@
-import { useMemo } from 'react'
 import { Search } from '@/components/icons'
 import { EmptyState } from '@/components/arc/empty-state/empty-state'
 import { FeaturedTools } from '@/components/ads/featured-tools'
-import { categories, type Resource } from '@/catalog'
+import type { Resource } from '@/catalog'
 import type { LibraryMoodboard } from '@/lib/library-types'
 import { ExploreHero } from './explore-hero'
 import { LatestAdditions } from './latest-additions'
-import { ResourceRail } from './resource-rail'
+import { ResourceGroups } from './resource-groups'
 
 type ExplorePageProps = {
   resources: Resource[]
@@ -20,10 +19,6 @@ type ExplorePageProps = {
   onOpenCategory: (category: string) => void
 }
 
-/**
- * The catalogue, in its fixed tag order. Each tag gets one sideways band, and
- * the band's See more action opens the full grid for that tag.
- */
 export function ExplorePage({
   resources,
   query,
@@ -35,42 +30,19 @@ export function ExplorePage({
   onNewMoodboard,
   onOpenCategory,
 }: ExplorePageProps) {
-  const groups = useMemo(() => {
-    const byCategory = new Map<string, Resource[]>()
-    for (const resource of resources) {
-      const items = byCategory.get(resource.category)
-      if (items) items.push(resource)
-      else byCategory.set(resource.category, [resource])
-    }
-
-    const known = new Set(categories)
-    const extraCategories = [...byCategory.keys()].filter(category => !known.has(category))
-    return [...categories, ...extraCategories]
-      .map(category => ({ category, resources: byCategory.get(category) ?? [] }))
-      .filter(group => group.resources.length > 0)
-  }, [resources])
-
   const handlers = { moodboards, signedIn, onRequireAccount, onFavorite, onFile, onNewMoodboard }
   const searching = query.trim().length > 0
 
   return <section className="resource-library" aria-label="Resources">
     <ExploreHero />
 
-    {groups.length > 0
+    {resources.length > 0
       ? <>
         {!searching && <FeaturedTools />}
 
         <LatestAdditions resources={resources} />
 
-        <div className="resource-rows">
-          {groups.map(group => <ResourceRail
-            key={group.category}
-            label={group.category}
-            onSeeMore={() => onOpenCategory(group.category)}
-            resources={group.resources}
-            {...handlers}
-          />)}
-        </div>
+        <ResourceGroups resources={resources} onOpenCategory={onOpenCategory} {...handlers} />
       </>
       : <EmptyState
         title={query.trim() ? `Nothing matches “${query.trim()}”` : 'This shelf is ready for something'}

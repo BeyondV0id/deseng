@@ -9,8 +9,7 @@ One-file summary. Read this instead of re-reading AGENTS.md + exploring the code
 - Build: `npm run build` = `tsc -b && vite build`.
 
 ## Icon rule (boundary is strict)
-- App code (`src/components/application/**`, `src/components/ui/**`, `src/pages/**`) imports icons **only** from `@/components/icons` (Solar barrel). Add glyphs there; never import `@solar-icons/react` directly in a component.
-- `lucide-react` allowed **only** inside `src/components/arc/**` at `strokeWidth={1.75}`.
+- All components, including Arc, import UI icons **only** from `@/components/icons` (Solar barrel). Add glyphs there and keep brand marks as their own artwork.
 - Sizes used: 14, 15, 16, 17, 18, 20.
 
 ## Arc first

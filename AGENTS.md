@@ -17,8 +17,7 @@ system, and the two reference sites the product is modelled on.
 | Styles | Tailwind CSS v4 (`@tailwindcss/vite`), CSS Modules for components | `client/src/index.css` |
 | Router | `react-router-dom` 7, `BrowserRouter` | `client/src/App.tsx` |
 | Component library | **Arc** (uiarc.dev), vendored | `client/src/components/arc/` |
-| Icons (app) | **Solar** (`@solar-icons/react`), glyph by glyph | `client/src/components/icons.ts` |
-| Icons (inside Arc) | `lucide-react`, `strokeWidth={1.75}` | `client/src/components/arc/**` |
+| Icons | **Solar** (`@solar-icons/react`), glyph by glyph | `client/src/components/icons.ts` |
 | Motion | `motion` (Motion for React) | `motion/react` |
 | Audio | `@web-kits/audio` | `client/src/components/ui/sound.tsx` |
 | Text morph | `torph` | `client/src/components/application/dashboard/resource-section-header.tsx` |
@@ -41,23 +40,20 @@ npx shadcn@latest add @uiarc/button @uiarc/dialog
 
 ---
 
-## 2. Icon rule (two libraries, one boundary)
+## 2. Icon rule
 
-**The app uses Solar. Arc uses Lucide. Never mix inside one file.**
+**Use Solar for UI icons throughout the app, including Arc components.**
 
-- Application code (`client/src/components/application/**`, `client/src/components/ui/**`,
-  `client/src/pages/**`) imports icons **only** from `@/components/icons`.
+- Components import UI icons **only** from `@/components/icons`.
 - `@/components/icons` is a barrel of individual Solar glyph imports. Add a
   glyph there; never import `@solar-icons/react` directly in a component.
-- `lucide-react` is allowed **only** inside `client/src/components/arc/**`, because
-  Arc's own components are authored against it at `strokeWidth={1.75}`.
-  Do not edit vendored Arc internals.
+- When adding or updating Arc components, replace any bundled UI glyphs
+  with their Solar equivalents. Keep brand marks as their own artwork.
 
 ```ts
 // good
 import { ArrowUpRight, Folder, Heart } from '@/components/icons'
 // bad
-import { Heart } from 'lucide-react'          // app layer
 import { HeartIcon } from '@solar-icons/react/outline/heart' // bypasses the barrel
 ```
 
@@ -155,6 +151,27 @@ Tailwind `group-hover:text-text-primary` utility, which beats the button's
 own `color`. `client/src/index.css` re-asserts them with `.sidebar-nav-item:hover
 .sidebar-item-label` and `.sidebar-nav-item[data-fluid-hover-active] svg`,
 because rules outside Tailwind's utility layer win over the utilities.
+
+**There is one filled action in the app, and it is a blue pill.** The gradient,
+label, ring and shadow live once as `--pill-top` / `--pill-middle` /
+`--pill-bottom`, `--pill-gradient`, `--pill-gradient-hover`, `--pill-press`,
+`--pill-label`, `--pill-shadow` and `--pill-shadow-hover` in
+`client/src/index.css`. Everything filled consumes those tokens and nothing
+else:
+
+- the selected category tag in `.resource-tags`;
+- every Arc `variant="primary"` button, through one app-layer rule on
+  `button[class*="_button_"][class*="_primary_"]`, which also sets
+  `--radius-control: var(--radius-pill)`;
+- `.app-action-primary`, the anchor form of the same button;
+- the Favourites circle in the top bar while it is the open view;
+- the sign-in window's submit.
+
+`--action-fill`, `--action-fill-hover`, `--action-fill-press` and
+`--action-fill-disabled` are derived from `--pill-middle`, so Arc's own hover
+and press rules cannot land on a different blue. Never give a primary button
+its own gradient, and never a second radius: a filled control that is not a
+pill is a bug.
 
 Dark mode is `data-theme="dark"` plus the `.dark` class on `<html>` (both are
 set by `client/src/pages/page.tsx`).
@@ -571,30 +588,9 @@ and a reset link from the server console.
 
 ## 10. Git workflow
 
-**Every feature request gets its own worktree, branch and pull request.** No
-feature is worked in `D:\projects\design-library` and none lands straight on
-`main`. This is the standing workflow, asked for by the owner, and it applies
-without being restated each time. Only a one-line fix to something already in
-flight may skip it.
+Work directly on `main` in `D:\projects\design-library`. Use the primary
+checkout for all repository work.
 
-```bash
-git worktree add "D:/projects/.worktrees/deseng/<name>" -b feature/<name> main
-# ... work in that checkout, in reviewable commits:
-npm run typecheck && npm run build
-git push -u origin feature/<name>
-gh pr create --base main --title "..." --body "..."
-gh pr merge --merge --delete-branch     # after the checks are green
-git worktree remove "D:/projects/.worktrees/deseng/<name>"
-```
-
-- One branch per piece of work, named for it. Commit reviewable slices, not
-  one commit per file or one commit for a week.
-- Worktrees live outside the repo, under `D:/projects/.worktrees/deseng/`, so a
-  checkout never sits inside the workspace or inside another tool's tree.
-- The PR body says what changed, why, and which checks were run. Link the PR to
-  the asking thread when the harness offers it.
-- Merge with a merge commit, not a squash, so the slices survive. Delete the
-  branch on merge and remove the worktree.
-- If the checks fail or the PR needs a decision, stop and report rather than
-  merging anyway.
-- Never rewrite `main` history, and never force-push it.
+- Commit reviewable slices.
+- Run the checks above before shipping a change.
+- Never rewrite `main` history or force-push it.

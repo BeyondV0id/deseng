@@ -1,4 +1,5 @@
-.icon { display: block; flex: none; overflow: visible; }
+.swap { display: inline-grid; flex: none; }
+.layer { display: grid; grid-area: 1 / 1; }
 
 /* Liked hearts take the like color; it defaults to the danger role, the conventional red of a like. */
 .heart { transition: color var(--duration-fast) var(--ease-standard); }

@@ -1,27 +1,21 @@
-import { useMemo, useState } from 'react'
-import { ArrowLeft, ArrowRight } from '@/components/icons'
+import { useCallback, useMemo, useRef, useState } from 'react'
+import { ArrowRight, ChevronLeft, ChevronRight } from '@/components/icons'
+import { Avatar } from '@/components/arc/avatar/avatar'
 import { Button } from '@/components/arc/button/button'
 import type { Resource } from '@/catalog'
+import { useScrollFade } from '@/hooks/use-scroll-fade'
 
-const PAGE_SIZE = 6
+const PREVIEW_SIZE = 24
 
 function LatestRow({ resource }: { resource: Resource }) {
-  const [failed, setFailed] = useState(false)
-  const initial = resource.name.trim().slice(0, 1).toUpperCase()
-
   return <a className="latest-row" href={resource.url} target="_blank" rel="noreferrer">
-    <span className="latest-mark" aria-hidden="true">
-      {resource.faviconUrl && !failed
-        ? <img
-          src={resource.faviconUrl}
-          alt=""
-          loading="lazy"
-          decoding="async"
-          referrerPolicy="no-referrer"
-          onError={() => setFailed(true)}
-        />
-        : initial}
-    </span>
+    <Avatar
+      className="latest-mark"
+      size="lg"
+      name={resource.name}
+      src={resource.faviconUrl ?? undefined}
+      aria-hidden="true"
+    />
     <span className="latest-copy">
       <span className="latest-name">{resource.name}</span>
       <span className="latest-tag">{resource.category}</span>
@@ -29,43 +23,73 @@ function LatestRow({ resource }: { resource: Resource }) {
   </a>
 }
 
-/** A compact, paged directory of the most recently added resources. */
 export function LatestAdditions({ resources }: { resources: Resource[] }) {
-  const [page, setPage] = useState(0)
+  const [expandedCount, setExpandedCount] = useState(0)
+  const track = useRef<HTMLDivElement>(null)
+  const { ref: observeTrack, fade } = useScrollFade<HTMLDivElement>()
+  const trackRef = useCallback((node: HTMLDivElement | null) => {
+    track.current = node
+    return observeTrack(node)
+  }, [observeTrack])
   const newest = useMemo(
     () => [...resources].sort((a, b) => b.rank - a.rank),
     [resources],
   )
-  const pageCount = Math.ceil(newest.length / PAGE_SIZE)
-  const activePage = Math.min(page, Math.max(0, pageCount - 1))
-  const visible = newest.slice(activePage * PAGE_SIZE, activePage * PAGE_SIZE + PAGE_SIZE)
+  const expanded = expandedCount > 0
+  const visible = newest.slice(0, expandedCount || PREVIEW_SIZE)
+
+  function scrollTrack(direction: -1 | 1) {
+    const viewport = track.current
+    if (viewport) viewport.scrollBy({ left: direction * viewport.clientWidth })
+  }
 
   if (newest.length === 0) return null
 
-  return <section className="latest-additions" aria-labelledby="new-additions-title">
+  return <section className="latest-additions" aria-labelledby="recently-added-title">
     <header className="latest-additions-header">
-      <h2 className="discovery-section-title" id="new-additions-title">New Additions</h2>
-      {newest.length > PAGE_SIZE && <div className="latest-additions-actions">
-        <Button
+      <h2 className="discovery-section-title" id="recently-added-title">Recently Added</h2>
+      <div className="latest-additions-actions">
+        {!expanded && fade !== 'none' && <>
+          <Button
+            variant="ghost"
+            size="sm"
+            className="latest-additions-control"
+            aria-label="Previous additions"
+            aria-controls="recently-added-items"
+            aria-disabled={fade === 'end'}
+            onClick={() => scrollTrack(-1)}
+          ><ChevronLeft size={16} aria-hidden="true" /></Button>
+          <Button
+            variant="ghost"
+            size="sm"
+            className="latest-additions-control"
+            aria-label="Next additions"
+            aria-controls="recently-added-items"
+            aria-disabled={fade === 'start'}
+            onClick={() => scrollTrack(1)}
+          ><ChevronRight size={16} aria-hidden="true" /></Button>
+        </>}
+        {(expanded || fade !== 'none' || newest.length > PREVIEW_SIZE) && <Button
           variant="ghost"
           size="sm"
-          className="latest-additions-control"
-          aria-label="Previous New Additions"
-          disabled={activePage === 0}
-          onClick={() => setPage(activePage - 1)}
-        ><ArrowLeft size={16} /></Button>
-        <Button
-          variant="ghost"
-          size="sm"
-          className="latest-additions-control"
-          aria-label="Next New Additions"
-          disabled={activePage >= pageCount - 1}
-          onClick={() => setPage(activePage + 1)}
-        ><ArrowRight size={16} /></Button>
-      </div>}
+          className="latest-additions-more"
+          aria-controls="recently-added-items"
+          aria-expanded={expanded}
+          onClick={() => setExpandedCount(expanded ? 0 : PREVIEW_SIZE)}
+        >
+          {expanded ? 'View less' : 'View more'}
+          {!expanded && <ArrowRight size={14} aria-hidden="true" />}
+        </Button>}
+      </div>
     </header>
-    <div className="latest-grid">
+    <div ref={trackRef} className="latest-grid" id="recently-added-items" data-expanded={expanded || undefined}>
       {visible.map(resource => <LatestRow key={resource.id} resource={resource} />)}
     </div>
+    {expanded && expandedCount < newest.length && <Button
+      variant="secondary"
+      size="sm"
+      className="latest-additions-load"
+      onClick={() => setExpandedCount(count => count + PREVIEW_SIZE)}
+    >Load more additions</Button>}
   </section>
 }

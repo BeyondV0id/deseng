@@ -9,6 +9,7 @@ const recordedDuration = 4833
 const playbackRate = 0.5
 const referencePitch = 9.3
 const digitsByIntensity = '17408$'
+const authWave = [0, 0.035, 0.067, 0.081, 0.076, 0.05, 0.02, 0, 0.004]
 
 // Exposed crest and warm-to-blue boundary at half-second intervals. The middle
 // crest is inferred from the shoulders where the recording's panel covers it.
@@ -120,8 +121,13 @@ function colorIndex(depth: number, warmDepth: number) {
   return Math.min(lastDepth, Math.max(firstDepth, Math.round(colorDepth))) - firstDepth
 }
 
-function drawDigits(context: CanvasRenderingContext2D, width: number, height: number, position: number, theme: 'light' | 'dark') {
-  const pitch = Math.max(6, height * referencePitch / referenceHeight)
+type GlowVariant = 'hero' | 'auth'
+
+function drawDigits(context: CanvasRenderingContext2D, width: number, height: number, position: number, theme: 'light' | 'dark', variant: GlowVariant) {
+  const fromTop = variant === 'auth'
+  const pitchHeight = fromTop ? Math.min(height, referenceHeight) : height
+  const pitch = Math.max(6, pitchHeight * referencePitch / referenceHeight)
+  const colorScale = referenceHeight / pitchHeight
   context.font = `bold ${pitch * 1.16}px "Courier New", monospace`
   context.textAlign = 'center'
   context.textBaseline = 'middle'
@@ -131,11 +137,13 @@ function drawDigits(context: CanvasRenderingContext2D, width: number, height: nu
     const across = x / width
     const trackX = Math.min(1, Math.max(0, (across * referenceWidth - trackInset) / (referenceWidth - 2 * trackInset)))
     const edge = sampleWave(crestFrames, position, trackX) + 3
-    const warmDepth = sampleWave(blueFrames, position, trackX) - edge
+    const warmDepth = fromTop ? interpolate(132, 76, across) : sampleWave(blueFrames, position, trackX) - edge
+    const lift = fromTop ? (edge - (curveAt(crestFrames[0], trackX) + 3)) * 0.4 : 0
+    const authEdge = height * 0.36 + width * curveAt(authWave, across) - lift
     const pool = Math.exp(-(((across - poolCenter) / 0.20) ** 2))
     const palette = digitPalette[Math.round(pool * poolSteps)]
     for (let y = pitch / 2; y < height; y += pitch) {
-      const depth = y / height * referenceHeight - edge
+      const depth = fromTop ? (authEdge - y) * colorScale : y / height * referenceHeight - edge
       const digit = palette[colorIndex(depth, warmDepth)]
       const { intensity } = digit
       if (intensity < 30) continue
@@ -149,7 +157,7 @@ function drawDigits(context: CanvasRenderingContext2D, width: number, height: nu
   }
 }
 
-export function ExploreHeroGlow() {
+export function ExploreHeroGlow({ variant = 'hero' }: { variant?: GlowVariant }) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const glowId = useId()
 
@@ -177,7 +185,7 @@ export function ExploreHeroGlow() {
         ? elapsedInClip / sampleInterval
         : 9 + (elapsedInClip - 4500) / (recordedDuration - 4500)
       context.clearRect(0, 0, width, height)
-      drawDigits(context, width, height, position, theme)
+      drawDigits(context, width, height, position, theme, variant)
     }
 
     const tick = (now: number) => {
@@ -238,7 +246,7 @@ export function ExploreHeroGlow() {
       reducedMotion.removeEventListener('change', updateMotion)
       document.removeEventListener('visibilitychange', updateMotion)
     }
-  }, [])
+  }, [variant])
 
   return (
     <div aria-hidden="true" className={styles.backdrop}>
