@@ -4,26 +4,16 @@
     "client": {
       "root": "client",
       "framework": "vite"
-    },
-    "server": {
-      "root": "server",
-      "framework": "express",
-      "buildCommand": "tsc -p tsconfig.cjs.json",
-      "entrypoint": "dist/index.js"
     }
   },
   "rewrites": [
     {
-      "source": "/api/(.*)",
-      "destination": {
-        "service": "server"
-      }
+      "source": "/api/:path*",
+      "destination": "https://deseng.onrender.com/api/:path*"
     },
     {
       "source": "/(.*)",
-      "destination": {
-        "service": "client"
-      }
+      "destination": { "service": "client" }
     }
   ]
 }
