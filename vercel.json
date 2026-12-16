@@ -7,7 +7,9 @@
     },
     "server": {
       "root": "server",
-      "framework": "express"
+      "framework": "express",
+      "buildCommand": "npm run build:vercel",
+      "entrypoint": "dist-vercel/index.mjs"
     }
   },
   "rewrites": [
