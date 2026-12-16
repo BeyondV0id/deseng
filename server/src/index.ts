@@ -9,7 +9,20 @@ import { catalogRouter } from './routes/catalog.js'
 import { contactRouter } from './routes/contact.js'
 import { libraryRouter } from './routes/library.js'
 
-const here = path.dirname(fileURLToPath(import.meta.url))
+/**
+ * This module's directory in ESM. The Vercel service build bundles the server
+ * to CommonJS, where `import.meta.url` is undefined and bundling leaves it
+ * empty, so fall back to the working directory: there the SPA is never under
+ * `client/dist` anyway (the client service serves it), and the existsSync
+ * guard below keeps local behaviour identical.
+ */
+const here = (() => {
+  try {
+    return path.dirname(fileURLToPath(import.meta.url))
+  } catch {
+    return process.cwd()
+  }
+})()
 /** The built SPA, served from this process in production. */
 const clientDist = path.resolve(here, '../../client/dist')
 

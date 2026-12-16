@@ -1,6 +1,6 @@
 node_modules/
 dist/
-dist-vercel/
+dist-cjs/
 .playwright-mcp/
 dist-ssr/
 *.local
