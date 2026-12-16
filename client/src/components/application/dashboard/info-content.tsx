@@ -8,7 +8,7 @@ import { LibraryFooter } from './library-footer'
 
 import styles from './info-content.module.css'
 
-export const infoDescription = 'Design resources, tools, and references, all in one place.'
+import { infoDescription } from '@/lib/page-descriptions'
 
 /**
  * The library's own page, drawn inside the shell's content column.

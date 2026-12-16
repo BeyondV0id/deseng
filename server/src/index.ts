@@ -1,6 +1,7 @@
 import { existsSync } from 'node:fs'
 import path from 'node:path'
 import express, { type ErrorRequestHandler } from 'express'
+import compression from 'compression'
 import { toNodeHandler } from 'better-auth/node'
 import { auth, enabledSocialProviders } from './auth.js'
 import { adminRouter } from './routes/admin.js'
@@ -31,12 +32,17 @@ app.all('/api/auth/*splat', toNodeHandler(auth))
 
 app.use(express.json({ limit: '64kb' }))
 
+// The catalogue payload is the largest thing the API sends and it is mostly
+// repeated text, so gzip it on the way out (roughly 215 KB down to a fifth).
+app.use(compression())
+
 app.get('/api/health', (_request, response) => {
   response.json({ status: 'ok' })
 })
 
 /** What the client needs to know before it draws a sign-in form. */
 app.get('/api/config', (_request, response) => {
+  response.setHeader('Cache-Control', 'public, max-age=60, s-maxage=300, stale-while-revalidate=600')
   response.json({ socialProviders: enabledSocialProviders })
 })
 

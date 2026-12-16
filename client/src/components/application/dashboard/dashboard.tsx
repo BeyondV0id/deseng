@@ -1,16 +1,24 @@
+import { lazy, Suspense } from 'react'
 import { Folder, Images, Plus } from '@/components/icons'
 import { Button } from '@/components/arc/button/button'
 import { Folder as FolderIllustration } from '@/components/ui/folder-component'
 import type { LibraryMoodboard } from '@/lib/library-types'
+import { legalDocuments } from '@/lib/legal-documents'
 import { allResources as allResourcesView } from '@/lib/view-path'
 import type { Resource } from '@/catalog'
 import { ResourceList } from './resource-list'
 import { ExplorePage } from './explore-page'
-import { InfoContent } from './info-content'
-import { LegalContent, legalDocuments } from './legal-content'
-import { SponsorContent } from './sponsor-content'
-import { SubmitSection } from './submit-section'
-import { ContactContent } from './contact-content'
+
+/**
+ * The content pages are destinations a visitor navigates to, not part of
+ * the first paint, so each loads on demand. Explore and the shelved grid
+ * stay eager: they are the landing surface.
+ */
+const InfoContent = lazy(() => import('./info-content').then((module) => ({ default: module.InfoContent })))
+const LegalContent = lazy(() => import('./legal-content').then((module) => ({ default: module.LegalContent })))
+const SponsorContent = lazy(() => import('./sponsor-content').then((module) => ({ default: module.SponsorContent })))
+const SubmitSection = lazy(() => import('./submit-section').then((module) => ({ default: module.SubmitSection })))
+const ContactContent = lazy(() => import('./contact-content').then((module) => ({ default: module.ContactContent })))
 
 type DashboardProps = {
   view: string
@@ -85,6 +93,7 @@ export function Dashboard(props: DashboardProps) {
 
   return <div className="dashboard-main">
     <div className="page-content">
+      <Suspense fallback={<div aria-busy="true" aria-label="Loading page"><div className="catalog-skeleton-preview" /></div>}>
       {view === 'Moodboard'
         ? <MoodboardLibrary moodboards={moodboards} resources={allResources} onOpenMoodboard={onOpenMoodboard} onNewMoodboard={onNewMoodboard} />
         : view === 'Info'
@@ -112,6 +121,7 @@ export function Dashboard(props: DashboardProps) {
           : <>
             <ResourceList heading={heading === 'All resources' ? 'The good side of the internet.' : heading} subheading={subheading} resources={resources} view={view} moodboards={moodboards} signedIn={signedIn} onRequireAccount={onRequireAccount} onFavorite={onFavorite} onFile={onFile} onNewMoodboard={onNewMoodboard} onAddResource={onAddResource} onOpenShelf={onOpenShelf} onExplore={() => onOpenShelf(allResourcesView)} onEditMoodboard={moodboards.some(moodboard => moodboard.id === view) ? onEditMoodboard : undefined} onDeleteMoodboard={moodboards.some(moodboard => moodboard.id === view) ? () => onDeleteMoodboard(view) : undefined} />
           </>}
+      </Suspense>
     </div>
   </div>
 }

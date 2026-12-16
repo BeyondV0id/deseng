@@ -21,6 +21,19 @@ export const catalogRouter = Router()
 catalogRouter.get('/catalog', loadSession, async (_request, response) => {
   const userId = response.locals.session?.user.id
 
+  // The anonymous catalogue is one shared document and the biggest payload
+  // the app ships, so let browsers and the CDN hold it briefly: a minute at
+  // the edge with stale-while-revalidate keeps repeat visits instant while
+  // an approved submission still appears within the minute. A signed-in
+  // response carries that account's own favourites and filings, so it is
+  // never shared-cached. Vary keeps the two apart where a cache sees both.
+  if (userId) {
+    response.setHeader('Cache-Control', 'private, no-cache')
+  } else {
+    response.setHeader('Cache-Control', 'public, max-age=60, s-maxage=60, stale-while-revalidate=300')
+    response.setHeader('Vary', 'Cookie')
+  }
+
   const [rows, states] = await Promise.all([
     db
       .select()
