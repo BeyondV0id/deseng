@@ -1,0 +1,5 @@
+# Codex project config. The MCP server below exposes the Reference catalogue
+# to Codex sessions started in this repo. See MCP.md for the other clients.
+[mcp_servers.reference-library]
+command = "node"
+args = ["mcp/reference-library.mjs"]

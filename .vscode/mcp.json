@@ -1,0 +1,9 @@
+{
+  "servers": {
+    "reference-library": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["${workspaceFolder}/mcp/reference-library.mjs"]
+    }
+  }
+}

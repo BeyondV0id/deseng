@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "reference-library": {
+      "command": "node",
+      "args": ["mcp/reference-library.mjs"]
+    }
+  }
+}

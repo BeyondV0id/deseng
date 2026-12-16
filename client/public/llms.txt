@@ -4,19 +4,41 @@
 
 Browse the public catalogue by shelf or search by name, URL, description or category. The library links to resources hosted on their own sites. An account is required to save favourites, create moodboards or submit a resource.
 
+## For AI agents
+
+Reference ships an MCP server and skills so agents can search the catalogue and recommend prior art. The server is `mcp/reference-library.mjs` in the repository (https://github.com/BeyondV0id/deseng). It is a zero-dependency Node stdio server with four tools:
+
+- `list_shelves`: the eight shelves, their tags and entry counts.
+- `search_resources`: search by words in name, URL, description or tag, optionally narrowed to one shelf or one tag.
+- `get_resource`: one entry by exact name or URL.
+- `suggest_references`: given what is being built in one sentence, returns the closest Observe entries to study and Components entries to build with.
+
+Client configuration files are committed in the repository root: `.mcp.json` (Claude Code and other generic MCP clients), `.cursor/mcp.json` (Cursor), `.vscode/mcp.json` (VS Code), `opencode.json` (OpenCode) and `.codex/config.toml` (Codex). Setup detail, the tool schemas and troubleshooting live in `MCP.md` in the repository root.
+
+The `reference-library` skill (in `.agents/skills/reference-library/` and `.claude/skills/reference-library/`) teaches an agent the workflow: ask what the user is building, pull Observe examples and Components patterns with the tools above, and explain what to learn from each. This text file is the no-setup fallback: agents without MCP should read the catalogue API below or the seed file `server/src/db/catalog.json` in the repository.
+
 ## Catalogue
 
-- [All resources](/)
-- [Observe](/observe): Product flows, interaction demos and visual references.
+- [All resources](/): The whole library in its fixed order.
+- [Observe](/observe): Recorded product flows, interaction demos, identity systems and visual search. Study these before building.
 - [Read](/read): Essays, reading lists and guidelines.
 - [Create](/create): Design canvases, motion editors and 3D tools.
 - [Build](/build): Frameworks, editors, animation libraries and hosting.
-- [Components](/components): UI kits, primitives, micro-motion and data display.
+- [Components](/components): Primitives, UI kits, micro-motion, agent UI and data display. Build from these.
 - [Assets](/assets): Fonts, icons, illustrations, imagery and sound.
 - [Tools](/tools): Utilities for easing, colour, CSS, SVG, images and accessibility.
 - [Desk](/desk): Launchers, Mac utilities, notes and browsers.
+
+## API
+
+- `GET /api/catalog`: the full catalogue as JSON, in rank order, with the signed-in account's favourites and filings folded in when a session cookie is present. Public, no key.
+- `GET /api/health`: liveness.
+- `GET /api/config`: which social sign-in providers are enabled.
+
+Entries are ordered by their position in `server/src/db/catalog.json`, a fixed rank captured once from GitHub stars and Tranco traffic. Nothing recalculates it.
 
 ## About
 
 - [Info](/info): About Reference and its catalogue.
 - [Sponsor](/sponsor): Sponsorship options.
+- [Contact](/contact): Write to the person who keeps Reference.
