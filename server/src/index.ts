@@ -63,3 +63,7 @@ const port = Number(process.env.PORT ?? 3001)
 app.listen(port, () => {
   console.log(`Reference API listening on http://localhost:${port}`)
 })
+
+// Vercel's Express runtime imports the app as the default export. The port
+// listener above keeps `npm start` and local development working unchanged.
+export default app
