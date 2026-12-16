@@ -14,7 +14,28 @@ const agents = [
   { name: 'Muse Bot', src: museBot },
 ]
 
-const prompt = 'Help me find references for my next interface in the Reference library. Ask what I’m building, then suggest examples from Observe and patterns from Components. Explain what I can learn from each.'
+const promptPreview = 'Help me find references for my next interface in the Reference library. Ask what I’m building, then suggest examples from Observe and patterns from Components. Explain what I can learn from each.'
+
+/**
+ * What actually lands on the clipboard. A chat AI like ChatGPT has no skills
+ * and no local MCP, so the prompt carries the whole method: where the
+ * catalogue lives as text (`llms.txt`), where it lives as data (`/api/catalog`),
+ * and the shelf split to answer work. The origin is the page's own, so the
+ * prompt stays correct on every deploy domain without an edit.
+ */
+function promptForAgent(origin: string) {
+  return [
+    `Use the Reference library at ${origin} to find references for my next interface.`,
+    '',
+    `1. Open ${origin}/llms.txt first. It describes the shelves, the catalogue API and the agent tools.`,
+    `2. Fetch ${origin}/api/catalog as JSON and search it yourself. It returns every entry in rank order with name, url, description and category. Never invent entries or links; only cite what the JSON returns.`,
+    '3. Ask me what I am building: a landing page, an app dashboard, an AI chat interface, a portfolio, a checkout flow, or something else.',
+    '4. Suggest examples from the Observe shelf (Product flows, Interaction demos, Identity systems, Visual search) to study, and patterns from the Components shelf (Primitives, UI kits, Micro-motion, Agent UI, Data display) to build with.',
+    '5. For each suggestion, give the name, the link, and one line on what I can learn from it: flow shape, states and interaction timing for Observe; anatomy, accessibility and states for Components.',
+    '6. End with one recommendation: the Observe entry to model the flow on, and the Components entry to build from.',
+    'If browsing or fetching fails, say so plainly instead of guessing, and tell me to enable browsing or search in my settings.',
+  ].join('\n')
+}
 
 export function ExploreHeroPrompt() {
   const { state, copy } = useCopyFeedback()
@@ -32,7 +53,7 @@ export function ExploreHeroPrompt() {
         style={{ zIndex: agents.length - index }}
       />)}
     </span>
-    <p id="explore-agent-prompt" className="explore-hero-prompt-preview">{prompt}</p>
+    <p id="explore-agent-prompt" className="explore-hero-prompt-preview">{promptPreview}</p>
     <Button
       type="button"
       variant="ghost"
@@ -40,7 +61,7 @@ export function ExploreHeroPrompt() {
       aria-label="Start with your agent, copy prompt"
       aria-describedby="explore-agent-prompt"
       data-copy-state={state}
-      onClick={() => void copy(prompt)}
+      onClick={() => void copy(promptForAgent(window.location.origin))}
     >
       <span className="explore-hero-prompt-labels" aria-hidden="true">
         <span data-label="start">Start with your agent<ArrowRight size={16} /></span>

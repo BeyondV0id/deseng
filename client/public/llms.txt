@@ -15,7 +15,7 @@ Reference ships an MCP server and skills so agents can search the catalogue and 
 
 Client configuration files are committed in the repository root: `.mcp.json` (Claude Code and other generic MCP clients), `.cursor/mcp.json` (Cursor), `.vscode/mcp.json` (VS Code), `opencode.json` (OpenCode) and `.codex/config.toml` (Codex). Setup detail, the tool schemas and troubleshooting live in `MCP.md` in the repository root.
 
-The `reference-library` skill (in `.agents/skills/reference-library/` and `.claude/skills/reference-library/`) teaches an agent the workflow: ask what the user is building, pull Observe examples and Components patterns with the tools above, and explain what to learn from each. This text file is the no-setup fallback: agents without MCP should read the catalogue API below or the seed file `server/src/db/catalog.json` in the repository.
+ChatGPT and other chat AIs cannot run a local MCP server, so they work over the web instead. The landing page hero carries a copy button ("Start with your agent") that copies a complete prompt built from the page's own origin. Paste it into ChatGPT with browsing or search enabled and the model will open `/llms.txt` here, fetch `/api/catalog` as JSON, search it, ask what you are building, and answer with Observe examples to study and Components patterns to build with, each with its link and what to learn from it. The same prompt with your deployed origin substituted works in any chat AI that can browse. Agents without browsing should read the seed file `server/src/db/catalog.json` in the repository.
 
 ## Catalogue
 

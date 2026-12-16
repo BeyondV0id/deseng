@@ -37,9 +37,23 @@ Generic snippet for any stdio MCP client:
 }
 ```
 
-## Skill
+## ChatGPT and other chat AIs (no MCP)
 
-The `reference-library` skill teaches the agent the workflow (ask what is being built, pull Observe examples and Components patterns, explain what to learn from each). It lives in `.agents/skills/reference-library/` (OpenCode, Codex and other skills-aware clients) and `.claude/skills/reference-library/` (Claude Code). Both copies are identical; edit both or re-copy.
+ChatGPT cannot run a local MCP server, so it reaches the library over the web. The landing page hero has a "Start with your agent" copy button that copies this prompt, already filled with the deployed origin. Paste it into ChatGPT with browsing or search enabled:
+
+```text
+Use the Reference library at <DEPLOYED_ORIGIN> to find references for my next interface.
+
+1. Open <DEPLOYED_ORIGIN>/llms.txt first. It describes the shelves, the catalogue API and the agent tools.
+2. Fetch <DEPLOYED_ORIGIN>/api/catalog as JSON and search it yourself. It returns every entry in rank order with name, url, description and category. Never invent entries or links; only cite what the JSON returns.
+3. Ask me what I am building: a landing page, an app dashboard, an AI chat interface, a portfolio, a checkout flow, or something else.
+4. Suggest examples from the Observe shelf (Product flows, Interaction demos, Identity systems, Visual search) to study, and patterns from the Components shelf (Primitives, UI kits, Micro-motion, Agent UI, Data display) to build with.
+5. For each suggestion, give the name, the link, and one line on what I can learn from it: flow shape, states and interaction timing for Observe; anatomy, accessibility and states for Components.
+6. End with one recommendation: the Observe entry to model the flow on, and the Components entry to build from.
+If browsing or fetching fails, say so plainly instead of guessing, and tell me to enable browsing or search in my settings.
+```
+
+The MCP server above is the same method for agents that can run local tools (Claude Code, Cursor, VS Code, OpenCode, Codex); the prompt is the same method for chat AIs that can only browse.
 
 ## No MCP? llms.txt and the API
 
