@@ -9,7 +9,7 @@
   "rewrites": [
     {
       "source": "/api/:path*",
-      "destination": "https://deseng.onrender.com/api/:path*"
+      "destination": "https://deseng-api.onrender.com/api/:path*"
     },
     {
       "source": "/(.*)",
